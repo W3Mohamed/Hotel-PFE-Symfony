@@ -1,0 +1,49 @@
+<!-- templates/reservation_success.html.twig -->
+{% extends 'base.html.twig' %}
+
+{% block title %}Réservation Confirmée{% endblock %}
+
+{% block body %}
+<div class="container mx-auto px-4 py-8">
+    <div class="max-w-2xl mx-auto bg-white rounded-lg shadow-lg p-8">
+        <div class="text-center mb-6">
+            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Réservation Confirmée !</h1>
+            <p class="text-gray-600">Votre paiement a été traité avec succès.</p>
+        </div>
+
+        <div class="bg-gray-50 p-6 rounded-lg mb-6">
+            <h2 class="text-xl font-semibold mb-4">Détails de votre réservation</h2>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <p class="text-sm text-gray-600">Numéro de réservation</p>
+                    <p class="font-semibold">#{{ reservation.id }}</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-600">Montant total</p>
+                    <p class="font-semibold">{{ reservation.prixTotal }} DA</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-600">Date de création</p>
+                    <p class="font-semibold">{{ reservation.dateCreation|date('d/m/Y H:i') }}</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-600">Statut</p>
+                    <p class="font-semibold text-green-600">{{ reservation.status }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <p class="text-gray-600 mb-4">Un email de confirmation a été envoyé à votre adresse email.</p>
+            <a href="{{ path('accueil') }}" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition duration-300">
+                Retour à l'accueil
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

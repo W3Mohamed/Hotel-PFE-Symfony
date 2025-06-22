@@ -37,6 +37,9 @@ class Reservations
     #[ORM\Column(length: 255)]
     private ?string $token = null;
 
+    #[ORM\Column(type: 'string', length: 255, nullable: true)]
+    private ?string $chargily_checkout_id = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -125,4 +128,16 @@ class Reservations
 
         return $this;
     }
+    
+    public function getChargilyCheckoutId(): ?string
+    {
+        return $this->chargily_checkout_id;
+    }
+
+    public function setChargilyCheckoutId(?string $chargily_checkout_id): self
+    {
+        $this->chargily_checkout_id = $chargily_checkout_id;
+        return $this;
+    }
+    
 }
