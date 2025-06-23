@@ -98,7 +98,7 @@ class Reservations
         return $this->panier;
     }
 
-    public function setPanier(Panier $panier): static
+    public function setPanier(?Panier $panier): static
     {
         $this->panier = $panier;
 

@@ -349,8 +349,8 @@ final class HotelController extends AbstractController
         }
 
         // 3. Mettre à jour le statut du panier à true
-        $panier->setStatus(true);
-        $em->persist($panier);
+        // $panier->setStatus(true);
+        // $em->persist($panier);
 
         $token = bin2hex(random_bytes(16));
 
@@ -370,7 +370,7 @@ final class HotelController extends AbstractController
         $user->setReservations($reservation);
         
         // 6. Exécuter toutes les opérations en base de données
-        $em->flush();
+        // $em->flush();
 
         // 4. Créer le checkout Chargily
         try {
@@ -505,7 +505,11 @@ final class HotelController extends AbstractController
         $reservation = $em->getRepository(Reservations::class)->findOneBy(['token' => $token]);
         
         if ($reservation) {
-            $reservation->setStatus('Échec du paiement');
+            $user = $reservation->getUser();
+            $panier = $reservation->getPanier();
+            $reservation->setPanier(null); // Détache la relation
+            $em->remove($reservation);
+            $em->remove($user);
             $em->flush();
         }
 

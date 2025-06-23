@@ -75,13 +75,15 @@ class ReservationsCrudController extends AbstractCrudController
                 ->setChoices([
                     'En cours' => 'En cours',
                     'Confirmée' => 'Confirmée',
-                    'Annulée' => 'Annulée'
+                    'Annulée' => 'Annulée',
+                    'Échec du paiement' => 'Échec du paiement'
                 ])
                 ->renderExpanded()
                 ->renderAsBadges([
                     'En cours' => 'warning',
                     'Confirmée' => 'success',
-                    'Annulée' => 'danger'
+                    'Annulée' => 'danger',
+                    'Échec du paiement' => 'danger',
                 ]),
 
             MoneyField::new('prix_total', 'Prix total')
