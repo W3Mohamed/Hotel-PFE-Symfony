@@ -484,7 +484,54 @@ final class HotelController extends AbstractController
                 $em->flush();
 
                 // Envoyer l'email de confirmation
-                $this->sendConfirmationEmail($reservation, $em, $mailer, $logger);
+                //$this->sendConfirmationEmail($reservation, $em, $mailer, $logger);
+
+                try {
+                    // Créer manuellement le transport SMTP
+                    $dsn = 'smtp://mohamedbenachenhou430@gmail.com:fcunsvkgyjpcsqhz@smtp.gmail.com:587';
+                    $transport = Transport::fromDsn($dsn);
+                    
+                    // Créer manuellement l'objet Mailer
+                    $mailer = new Mailer($transport);
+                    $panier = $reservation->getPanier();
+                    $user = $reservation->getUser();
+                    $panierChambres = $em->getRepository(PanierChambres::class)->findBy(['panier' => $panier]);
+                    
+                    $panierServices = [];
+                    foreach ($panierChambres as $panierChambre) {
+                        foreach ($panierChambre->getPanierServices() as $service) {
+                            $panierServices[] = $service;
+                        }
+                    }
+                    $siteUrl = $this->getParameter('site_url');
+                    $htmlContent = $this->renderView('emails/reservation_confirmation.html.twig', [
+                        'user' => $user,
+                        'reservation' => $reservation,
+                        'panier' => $panier,
+                        'panierChambres' => $panierChambres,
+                        'panierServices' => $panierServices,
+                        'site_url' => $siteUrl
+                    ]);
+
+                    $email = (new Email())
+                        ->from(new Address('mohamedbenachenhou430@gmail.com', 'Hôtel Roxal'))
+                        ->to(new Address($user->getEmail(), $user->getPrenom().' '.$user->getNom()))
+                        ->subject('Confirmation de réservation #'.$reservation->getId())
+                        ->html($htmlContent);
+            
+                    $mailer->send($email);
+                    $this->addFlash('success', 'Votre réservation a été enregistrée et un email de confirmation a été envoyé.');
+            
+                } catch (\Throwable $e) {
+                    $logger->error('Erreur envoi email', [
+                        'error' => $e->getMessage(),
+                        'trace' => $e->getTraceAsString(),
+                        'reservation_id' => $reservation->getId()
+                    ]);
+                    $this->addFlash('warning', 'Votre réservation a été enregistrée mais l\'email de confirmation n\'a pas pu être envoyé.');
+                }
+
+
 
                 return $this->render('reservation_success.html.twig', [
                     'reservation' => $reservation
