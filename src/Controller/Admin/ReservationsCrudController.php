@@ -87,7 +87,7 @@ class ReservationsCrudController extends AbstractCrudController
                 ]),
 
             MoneyField::new('prix_total', 'Prix total')
-                ->setCurrency('EUR')
+                ->setCurrency('DZD')
                 ->setStoredAsCents(false),
                 
             DateTimeField::new('date_creation', 'Date création')
@@ -137,7 +137,7 @@ class ReservationsCrudController extends AbstractCrudController
                         
                         foreach ($panierChambre->getPanierServices() as $panierService) {
                             $services[] = $panierService->getService()->getLibelle()
-                                . ' (' . $panierService->getService()->getPrix() . '€)';
+                                . ' (' . $panierService->getService()->getPrix() . 'Da)';
                         }
                         
                         $details[] = sprintf(

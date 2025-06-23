@@ -109,7 +109,7 @@
                                     {% if panierChambre.panierServices is not empty %}
                                     <ul class="text-sm text-gray-500 mt-2">
                                         {% for panierService in panierChambre.panierServices %}
-                                            <li>{{ panierService.service.libelle }} - {{ panierService.service.prix }}€</li>
+                                            <li>{{ panierService.service.libelle }} - {{ panierService.service.prix }} Da</li>
                                         {% endfor %}
                                     </ul>
                                     {% else %}
@@ -121,7 +121,7 @@
                                         <button class="bg-gray-300 px-2 py-1 rounded hover:bg-gray-400">+</button>
                                     </div> #}
                                 </div>
-                                <p class="text-xl font-bold text-[var(--beige)]">{{ panierChambre.prixTotalChambre }}€</p>
+                                <p class="text-xl font-bold text-[var(--beige)]">{{ panierChambre.prixTotalChambre }} Da</p>
                                 <a href="{{ path('sup_chambre', {'id': panierChambre.id}) }}" class="text-red-500 hover:text-red-700">
                                     <i class="fas fa-trash"></i>
                                 </a>
@@ -175,17 +175,17 @@
                     {% for panierChambre  in chambres %}
                         <div class="flex justify-between">
                             <p>{{ panierChambre.chambre.libelle }} ({{ nbNuit }} nuits)</p>
-                            <p class="font-bold">{{panierChambre.prixChambre}}€</p>
+                            <p class="font-bold">{{panierChambre.prixChambre}} Da</p>
                         </div>
                     {% endfor %}
                         <div class="flex justify-between">
                             <p>Services supplémentaires</p>
-                            <p class="font-bold">{{totalServices}}€</p>
+                            <p class="font-bold">{{totalServices}} Da</p>
                         </div>
                         <hr class="my-4">
                         <div class="flex justify-between">
                             <p class="font-bold">Total</p>
-                            <p class="text-xl font-bold text-[var(--beige)]">{{ total }}€</p>
+                            <p class="text-xl font-bold text-[var(--beige)]">{{ total }} Da</p>
                             <input type="hidden" name="total" value="{{total}}">
                         </div>
                     </div>
