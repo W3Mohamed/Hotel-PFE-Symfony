@@ -72,25 +72,25 @@
                     </div>
                     <div>
                         <label for="telephone" class="block text-sm font-medium text-gray-700">Téléphone</label>
-                        <input type="tel" id="telephone" name="telephone" class="mt-1 p-2 w-full border rounded" required>
+                        <input type="tel" id="telephone" name="telephone" class="mt-1 p-2 w-full border rounded">
                     </div>
                 </div>
 
                 <!-- Adresse -->
                 <div>
                     <label for="adresse" class="block text-sm font-medium text-gray-700">Adresse</label>
-                    <input type="text" id="adresse" name="adresse" class="mt-1 p-2 w-full border rounded" required>
+                    <input type="text" id="adresse" name="adresse" class="mt-1 p-2 w-full border rounded">
                 </div>
 
                 <!-- Ville et Code Postal -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         <label for="ville" class="block text-sm font-medium text-gray-700">Ville</label>
-                        <input type="text" id="ville" name="ville" class="mt-1 p-2 w-full border rounded" required>
+                        <input type="text" id="ville" name="ville" class="mt-1 p-2 w-full border rounded">
                     </div>
                     <div>
                         <label for="codePostal" class="block text-sm font-medium text-gray-700">Code Postal</label>
-                        <input type="text" id="codePostal" name="codePostal" class="mt-1 p-2 w-full border rounded" required>
+                        <input type="text" id="codePostal" name="codePostal" class="mt-1 p-2 w-full border rounded">
                     </div>
                 </div>
 
@@ -111,7 +111,7 @@
                     <textarea id="commentaires" name="commentaires" rows="4" class="mt-1 p-2 w-full border rounded"></textarea>
                 </div>
 
-                <!-- Accordéon pour les informations de paiement -->
+                {# <!-- Accordéon pour les informations de paiement -->
                 {% if payment_method == 'card' %}
                     <div class="my-6">
                         <!-- Remplacez le bouton d'accordéon par un div (pas un button) -->
@@ -149,7 +149,7 @@
                     <div class="my-6 p-6 bg-gray-50 rounded-lg">
                         <p class="text-center">Vous paierez directement à l'établissement lors de votre arrivée</p>
                     </div>
-                {% endif %}
+                {% endif %} #}
                 <input type="hidden" name="total" value="{{total}}">
                 <!-- Bouton de soumission -->
                 <button type="submit" class="w-full bg-[var(--beige)] text-white py-2 rounded hover:bg-black transition duration-300">

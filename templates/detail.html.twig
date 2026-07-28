@@ -99,7 +99,7 @@
             <div class="space-y-6">
                 <h3 class="text-4xl font-semibold text-[var(--noir)]">{{chambre.libelle}}</h3>
                 <p class="text-gray-600">{{chambre.description}}</p>
-                <p class="text-2xl font-bold text-[var(--beige)]">€{{chambre.prix}} / nuit</p>
+                <p class="text-2xl font-bold text-[var(--beige)]">{{chambre.prix}} Da/ nuit</p>
                 {% if reservation_data %}
                     <div class="mb-6 bg-gray-50 p-4 rounded-lg border border-gray-200">
                         <h4 class="text-lg font-semibold text-gray-800 mb-2">Vos dates de séjour</h4>
@@ -190,7 +190,7 @@
                         <ul class="text-gray-600 space-y-2">
                             {% for service in services %}
                                 <li class="flex items-center justify-between p-4 bg-[var(--second)] rounded-lg">
-                                    <span>{{service.libelle}} (€{{service.prix}}/jour)</span>
+                                    <span>{{service.libelle}} ({{service.prix}} Da/jour)</span>
                                     <input type="checkbox" name="services[]" value="{{ service.id }}" class="custom-checkbox">
                                 </li>
                             {% endfor %}

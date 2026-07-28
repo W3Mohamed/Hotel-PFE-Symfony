@@ -13,6 +13,7 @@ use App\Entity\User;
 use App\Repository\ChambresRepository;
 use App\Repository\EventRepository;
 use App\Repository\ReservationsRepository;
+use App\Service\ChargilyPayService;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
@@ -30,9 +31,17 @@ use Symfony\Component\Mailer\Transport;
 use Symfony\Component\Mime\Address;
 use Symfony\Component\Mime\Email as MimeEmail;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 final class HotelController extends AbstractController
 {
+    private $chargilyPayService;
+
+    public function __construct(ChargilyPayService $chargilyPayService)
+    {
+        $this->chargilyPayService = $chargilyPayService;
+    }
+
     #[Route('/index', name: 'accueil')]
     public function index(EntityManagerInterface $entityManager): Response
     {
@@ -310,101 +319,332 @@ final class HotelController extends AbstractController
     }
 
     #[Route('/reservation/confirmer', name: 'ajout_reservation', methods:['POST'])]
-    public function ajout_reservation(Request $request, EntityManagerInterface $em, SessionInterface $session,MailerInterface $mailer,LoggerInterface $logger): Response
+    public function ajout_reservation(
+        Request $request, 
+        EntityManagerInterface $em, 
+        SessionInterface $session,
+        MailerInterface $mailer,
+        LoggerInterface $logger): Response
     {
-             // 1. Créer un nouvel utilisateur avec les données du formulaire
-            $user = new User();
-            $user->setNom($request->request->get('nom'));
-            $user->setPrenom($request->request->get('prenom'));
-            $user->setEmail($request->request->get('email'));
-            $user->setTelephone($request->request->get('telephone'));
-            $user->setAdresse($request->request->get('adresse'));
-            $user->setVille($request->request->get('ville'));
-            $user->setCodePostale($request->request->get('codePostal'));
-            $user->setPays($request->request->get('pays'));
+        // 1. Créer un nouvel utilisateur avec les données du formulaire
+        $user = new User();
+        $user->setNom($request->request->get('nom'));
+        $user->setPrenom($request->request->get('prenom'));
+        $user->setEmail($request->request->get('email'));
+        $user->setTelephone($request->request->get('telephone'));
+        $user->setAdresse($request->request->get('adresse'));
+        $user->setVille($request->request->get('ville'));
+        $user->setCodePostale($request->request->get('codePostal'));
+        $user->setPays($request->request->get('pays'));
 
-            $em->persist($user);
+        $em->persist($user);
 
-            // 2. Récupérer le panier actuel depuis la session
-            $sessionId = $session->getId();
-            $panier = $em->getRepository(Panier::class)->findOneBy(['session_id' => $sessionId, 'status' => false]);
+        // 2. Récupérer le panier actuel depuis la session
+        $sessionId = $session->getId();
+        $panier = $em->getRepository(Panier::class)->findOneBy(['session_id' => $sessionId, 'status' => false]);
 
-            if (!$panier) {
-                // Gérer le cas où aucun panier n'est trouvé
-                throw $this->createNotFoundException('Aucun panier actif trouvé');
+        if (!$panier) {
+            // Gérer le cas où aucun panier n'est trouvé
+            throw $this->createNotFoundException('Aucun panier actif trouvé');
+        }
+
+        // 3. Mettre à jour le statut du panier à true
+        // $panier->setStatus(true);
+        // $em->persist($panier);
+
+        $token = bin2hex(random_bytes(16));
+
+        // 4. Créer une nouvelle réservation
+        $reservation = new Reservations();
+        $reservation->setStatus('En cours'); 
+        $reservation->setPrixTotal((float) $request->request->get('total')); 
+        $reservation->setDateCreation(new \DateTimeImmutable());
+        $reservation->setCommentaire($request->request->get('commentaires'));
+        $reservation->setToken($token);
+        $reservation->setUser($user);
+        $reservation->setPanier($panier);
+        
+        $em->persist($reservation);
+        
+        // 5. Lier la réservation à l'utilisateur
+        $user->setReservations($reservation);
+        
+        // 6. Exécuter toutes les opérations en base de données
+        // $em->flush();
+
+        // 4. Créer le checkout Chargily
+        try {
+            $checkoutData = [
+                'amount' => (int)($reservation->getPrixTotal()),  
+                'currency' => 'dzd',
+                'success_url' => $this->generateUrl('reservation_success', ['token' => $token], UrlGeneratorInterface::ABSOLUTE_URL),
+                'failure_url' => $this->generateUrl('reservation_failure', ['token' => $token], UrlGeneratorInterface::ABSOLUTE_URL),
+                //'webhook_endpoint' => $this->generateUrl('chargily_webhook', [], UrlGeneratorInterface::ABSOLUTE_URL),
+                'description' => 'Réservation Hôtel #' . $reservation->getId(),
+                'metadata' => [
+                    'reservation_id' => $reservation->getId(),
+                    'user_id' => $user->getId(),
+                    'token' => $token
+                ]
+            ];
+
+            $checkoutResponse = $this->chargilyPayService->createCheckout($checkoutData);
+
+            if (isset($checkoutResponse['checkout_url'])) {
+                // Sauvegarder l'ID du checkout pour le suivi
+                $reservation->setChargilyCheckoutId($checkoutResponse['id']);
+                $em->flush();
+
+                // Rediriger vers Chargily Pay
+                return $this->redirect($checkoutResponse['checkout_url']);
+            } else {
+                throw new \Exception('Erreur lors de la création du checkout Chargily');
             }
 
-            // 3. Mettre à jour le statut du panier à true
-            $panier->setStatus(true);
-            $em->persist($panier);
-
-            $token = bin2hex(random_bytes(16));
-
-            // 4. Créer une nouvelle réservation
-            $reservation = new Reservations();
-            $reservation->setStatus('Confirmée'); 
-            $reservation->setPrixTotal((float) $request->request->get('total')); 
-            $reservation->setDateCreation(new \DateTimeImmutable());
-            $reservation->setCommentaire($request->request->get('commentaires'));
-            $reservation->setToken($token);
-            $reservation->setUser($user);
-            $reservation->setPanier($panier);
-            
-            $em->persist($reservation);
-            
-            // 5. Lier la réservation à l'utilisateur
-            $user->setReservations($reservation);
-            
-            // 6. Exécuter toutes les opérations en base de données
+        } catch (\Exception $e) {
+            // En cas d'erreur, supprimer la réservation temporaire
+            $em->remove($reservation);
+            $em->remove($user);
             $em->flush();
 
-            try {
-                // Créer manuellement le transport SMTP
-                $dsn = 'smtp://mohamedbenachenhou430@gmail.com:fcunsvkgyjpcsqhz@smtp.gmail.com:587';
-                $transport = Transport::fromDsn($dsn);
-                
-                // Créer manuellement l'objet Mailer
-                $mailer = new Mailer($transport);
-                
-                $panierChambres = $em->getRepository(PanierChambres::class)->findBy(['panier' => $panier]);
-                
-                $panierServices = [];
-                foreach ($panierChambres as $panierChambre) {
-                    foreach ($panierChambre->getPanierServices() as $service) {
-                        $panierServices[] = $service;
-                    }
-                }
-                $siteUrl = $this->getParameter('site_url');
-                $htmlContent = $this->renderView('emails/reservation_confirmation.html.twig', [
-                    'user' => $user,
-                    'reservation' => $reservation,
-                    'panier' => $panier,
-                    'panierChambres' => $panierChambres,
-                    'panierServices' => $panierServices,
-                    'site_url' => $siteUrl
-                ]);
+            $this->addFlash('error', 'Erreur lors de l\'initialisation du paiement: ' . $e->getMessage());
+            return $this->redirectToRoute('panier');
+        }
 
-                $email = (new Email())
-                    ->from(new Address('mohamedbenachenhou430@gmail.com', 'Hôtel Roxal'))
-                    ->to(new Address($user->getEmail(), $user->getPrenom().' '.$user->getNom()))
-                    ->subject('Confirmation de réservation #'.$reservation->getId())
-                    ->html($htmlContent);
+        // try {
+        //     // Créer manuellement le transport SMTP
+        //     $dsn = 'smtp://mohamedbenachenhou430@gmail.com:fcunsvkgyjpcsqhz@smtp.gmail.com:587';
+        //     $transport = Transport::fromDsn($dsn);
+            
+        //     // Créer manuellement l'objet Mailer
+        //     $mailer = new Mailer($transport);
+            
+        //     $panierChambres = $em->getRepository(PanierChambres::class)->findBy(['panier' => $panier]);
+            
+        //     $panierServices = [];
+        //     foreach ($panierChambres as $panierChambre) {
+        //         foreach ($panierChambre->getPanierServices() as $service) {
+        //             $panierServices[] = $service;
+        //         }
+        //     }
+        //     $siteUrl = $this->getParameter('site_url');
+        //     $htmlContent = $this->renderView('emails/reservation_confirmation.html.twig', [
+        //         'user' => $user,
+        //         'reservation' => $reservation,
+        //         'panier' => $panier,
+        //         'panierChambres' => $panierChambres,
+        //         'panierServices' => $panierServices,
+        //         'site_url' => $siteUrl
+        //     ]);
+
+        //     $email = (new Email())
+        //         ->from(new Address('mohamedbenachenhou430@gmail.com', 'Hôtel Roxal'))
+        //         ->to(new Address($user->getEmail(), $user->getPrenom().' '.$user->getNom()))
+        //         ->subject('Confirmation de réservation #'.$reservation->getId())
+        //         ->html($htmlContent);
+    
+        //     $mailer->send($email);
+        //     $this->addFlash('success', 'Votre réservation a été enregistrée et un email de confirmation a été envoyé.');
+    
+        // } catch (\Throwable $e) {
+        //     $logger->error('Erreur envoi email', [
+        //         'error' => $e->getMessage(),
+        //         'trace' => $e->getTraceAsString(),
+        //         'reservation_id' => $reservation->getId()
+        //     ]);
+        //     $this->addFlash('warning', 'Votre réservation a été enregistrée mais l\'email de confirmation n\'a pas pu être envoyé.');
+        // }
+
+        // // Rediriger vers une page de confirmation ou autre
+        // return $this->redirectToRoute('panier');
+
+    }
+    
+    #[Route('/reservation/success/{token}', name: 'reservation_success')]
+    public function reservationSuccess(
+        string $token, 
+        EntityManagerInterface $em,
+        MailerInterface $mailer,
+        LoggerInterface $logger): Response
+    {
+        $reservation = $em->getRepository(Reservations::class)->findOneBy(['token' => $token]);
         
-                $mailer->send($email);
-                $this->addFlash('success', 'Votre réservation a été enregistrée et un email de confirmation a été envoyé.');
-        
-            } catch (\Throwable $e) {
-                $logger->error('Erreur envoi email', [
-                    'error' => $e->getMessage(),
-                    'trace' => $e->getTraceAsString(),
-                    'reservation_id' => $reservation->getId()
+        if (!$reservation) {
+            throw $this->createNotFoundException('Réservation non trouvée');
+        }
+
+        // Vérifier le statut du paiement avec Chargily
+        try {
+            $checkoutData = $this->chargilyPayService->getCheckout($reservation->getChargilyCheckoutId());
+            
+            if ($checkoutData['status'] === 'paid') {
+                // Paiement confirmé - finaliser la réservation
+                $reservation->setStatus('Confirmée');
+                $reservation->getPanier()->setStatus(true);
+                $em->flush();
+
+                // Envoyer l'email de confirmation
+                //$this->sendConfirmationEmail($reservation, $em, $mailer, $logger);
+
+                try {
+                    // Créer manuellement le transport SMTP
+                    $dsn = 'smtp://mohamedbenachenhou430@gmail.com:fcunsvkgyjpcsqhz@smtp.gmail.com:587';
+                    $transport = Transport::fromDsn($dsn);
+                    
+                    // Créer manuellement l'objet Mailer
+                    $mailer = new Mailer($transport);
+                    $panier = $reservation->getPanier();
+                    $user = $reservation->getUser();
+                    $panierChambres = $em->getRepository(PanierChambres::class)->findBy(['panier' => $panier]);
+                    
+                    $panierServices = [];
+                    foreach ($panierChambres as $panierChambre) {
+                        foreach ($panierChambre->getPanierServices() as $service) {
+                            $panierServices[] = $service;
+                        }
+                    }
+                    $siteUrl = $this->getParameter('site_url');
+                    $htmlContent = $this->renderView('emails/reservation_confirmation.html.twig', [
+                        'user' => $user,
+                        'reservation' => $reservation,
+                        'panier' => $panier,
+                        'panierChambres' => $panierChambres,
+                        'panierServices' => $panierServices,
+                        'site_url' => $siteUrl
+                    ]);
+
+                    $email = (new Email())
+                        ->from(new Address('mohamedbenachenhou430@gmail.com', 'Hôtel Roxal'))
+                        ->to(new Address($user->getEmail(), $user->getPrenom().' '.$user->getNom()))
+                        ->subject('Confirmation de réservation #'.$reservation->getId())
+                        ->html($htmlContent);
+            
+                    $mailer->send($email);
+                    $this->addFlash('success', 'Votre réservation a été enregistrée et un email de confirmation a été envoyé.');
+            
+                } catch (\Throwable $e) {
+                    $logger->error('Erreur envoi email', [
+                        'error' => $e->getMessage(),
+                        'trace' => $e->getTraceAsString(),
+                        'reservation_id' => $reservation->getId()
+                    ]);
+                    $this->addFlash('warning', 'Votre réservation a été enregistrée mais l\'email de confirmation n\'a pas pu être envoyé.');
+                }
+
+
+
+                return $this->render('reservation_success.html.twig', [
+                    'reservation' => $reservation
                 ]);
-                $this->addFlash('warning', 'Votre réservation a été enregistrée mais l\'email de confirmation n\'a pas pu être envoyé.');
+            }
+        } catch (\Exception $e) {
+            $logger->error('Erreur vérification paiement Chargily', ['error' => $e->getMessage()]);
+        }
+
+        return $this->render('reservation_pending.html.twig', [
+            'reservation' => $reservation
+        ]);
+    }
+
+    #[Route('/reservation/failure/{token}', name: 'reservation_failure')]
+    public function reservationFailure(string $token, EntityManagerInterface $em): Response
+    {
+        $reservation = $em->getRepository(Reservations::class)->findOneBy(['token' => $token]);
+        
+        if ($reservation) {
+            $user = $reservation->getUser();
+            $panier = $reservation->getPanier();
+            $reservation->setPanier(null); // Détache la relation
+            $em->remove($reservation);
+            $em->remove($user);
+            $em->flush();
+        }
+
+        return $this->render('reservation_failure.html.twig', [
+            'reservation' => $reservation
+        ]);
+    }
+
+    #[Route('/webhook/chargily', name: 'chargily_webhook', methods: ['POST'])]
+    public function chargilyWebhook(
+        Request $request, 
+        EntityManagerInterface $em,
+        MailerInterface $mailer,
+        LoggerInterface $logger): Response
+    {
+        $payload = $request->getContent();
+        $signature = $request->headers->get('X-Signature');
+
+        // Vérifier la signature du webhook
+        if (!$this->chargilyPayService->verifyWebhook($signature, $payload)) {
+            return new Response('Unauthorized', 401);
+        }
+
+        $data = json_decode($payload, true);
+
+        if ($data['type'] === 'checkout.paid') {
+            $checkoutId = $data['data']['id'];
+            
+            // Trouver la réservation correspondante
+            $reservation = $em->getRepository(Reservations::class)->findOneBy(['chargily_checkout_id' => $checkoutId]);
+            
+            if ($reservation && $reservation->getStatus() === 'En attente de paiement') {
+                // Finaliser la réservation
+                $reservation->setStatus('Confirmée');
+                $reservation->getPanier()->setStatus(true);
+                $em->flush();
+
+                // Envoyer l'email de confirmation
+                $this->sendConfirmationEmail($reservation, $em, $mailer, $logger);
+            }
+        }
+
+        return new Response('OK');
+    }
+
+    private function sendConfirmationEmail(
+        Reservations $reservation, 
+        EntityManagerInterface $em, 
+        MailerInterface $mailer, 
+        LoggerInterface $logger): void
+    {
+        try {
+            $user = $reservation->getUser();
+            $panier = $reservation->getPanier();
+            
+            $panierChambres = $em->getRepository(PanierChambres::class)->findBy(['panier' => $panier]);
+            
+            $panierServices = [];
+            foreach ($panierChambres as $panierChambre) {
+                foreach ($panierChambre->getPanierServices() as $service) {
+                    $panierServices[] = $service;
+                }
             }
 
-            // Rediriger vers une page de confirmation ou autre
-            return $this->redirectToRoute('panier');
+            $siteUrl = $this->getParameter('site_url');
+            $htmlContent = $this->renderView('emails/reservation_confirmation.html.twig', [
+                'user' => $user,
+                'reservation' => $reservation,
+                'panier' => $panier,
+                'panierChambres' => $panierChambres,
+                'panierServices' => $panierServices,
+                'site_url' => $siteUrl
+            ]);
 
+            $email = (new Email())
+                ->from(new Address('mohamedbenachenhou430@gmail.com', 'Hôtel Roxal'))
+                ->to(new Address($user->getEmail(), $user->getPrenom().' '.$user->getNom()))
+                ->subject('Confirmation de réservation #'.$reservation->getId())
+                ->html($htmlContent);
+
+            $mailer->send($email);
+            
+        } catch (\Exception $e) {
+            $logger->error('Erreur envoi email confirmation', [
+                'error' => $e->getMessage(),
+                'reservation_id' => $reservation->getId()
+            ]);
+        }
     }
 
     #[Route('/test-mail', name: 'test_mail')]

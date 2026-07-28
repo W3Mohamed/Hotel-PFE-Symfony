@@ -5,6 +5,8 @@
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
     site_url: '%env(SITE_URL)%'
+    chargily_secret_key: '%env(CHARGILY_SECRET_KEY)%'
+    chargily_public_key: '%env(CHARGILY_PUBLIC_KEY)%'
 
 services:
     # default configuration for services in *this* file
@@ -21,5 +23,9 @@ services:
             - '../src/Entity/'
             - '../src/Kernel.php'
 
+    # Service Chargily Pay
+    App\Service\ChargilyPayService:
+        arguments:
+            $params: '@parameter_bag'
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
