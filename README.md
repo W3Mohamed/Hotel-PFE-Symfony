@@ -34,6 +34,21 @@ Une application web complète conçue pour digitaliser les opérations hôteliè
 
 ---
 
+## ⚙️ Configuration locale
+
+Le fichier `.env` fournit les valeurs locales utilisées par Symfony. Il est ignoré par Git :
+
+* `DATABASE_URL` : connexion MySQL. Créez une base `hotel` dans phpMyAdmin et adaptez les identifiants et la version MySQL à votre installation WAMP.
+* `APP_SECRET` : secret local Symfony, déjà généré dans le `.env`.
+* `MAILER_DSN` : serveur SMTP local sur le port `1025` (Mailpit/MailHog). Configurez un SMTP réel si vous voulez envoyer des e-mails hors développement.
+* `SITE_URL` : URL publique du site, à adapter si l'adresse locale diffère.
+* `CHARGILY_SECRET_KEY` et `CHARGILY_PUBLIC_KEY` : clés de test du compte Chargily, nécessaires pour les paiements.
+* `MESSENGER_TRANSPORT_DSN` : transport des e-mails/messages via Doctrine et MySQL.
+
+À noter : `compose.yaml` démarre actuellement PostgreSQL, alors que les migrations du projet ciblent MySQL. La configuration `.env` est donc préparée pour MySQL/WAMP.
+
+---
+
 ## 🧩 Points Forts Techniques
 
 * **Architecture Relationnelle :** Schéma MySQL optimisé pour gérer les relations complexes (Many-to-Many) entre Réservations, Chambres et Services.

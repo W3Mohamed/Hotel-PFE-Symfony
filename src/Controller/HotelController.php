@@ -410,54 +410,6 @@ final class HotelController extends AbstractController
             $this->addFlash('error', 'Erreur lors de l\'initialisation du paiement: ' . $e->getMessage());
             return $this->redirectToRoute('panier');
         }
-
-        // try {
-        //     // Créer manuellement le transport SMTP
-        //     $dsn = 'smtp://mohamedbenachenhou430@gmail.com:fcunsvkgyjpcsqhz@smtp.gmail.com:587';
-        //     $transport = Transport::fromDsn($dsn);
-            
-        //     // Créer manuellement l'objet Mailer
-        //     $mailer = new Mailer($transport);
-            
-        //     $panierChambres = $em->getRepository(PanierChambres::class)->findBy(['panier' => $panier]);
-            
-        //     $panierServices = [];
-        //     foreach ($panierChambres as $panierChambre) {
-        //         foreach ($panierChambre->getPanierServices() as $service) {
-        //             $panierServices[] = $service;
-        //         }
-        //     }
-        //     $siteUrl = $this->getParameter('site_url');
-        //     $htmlContent = $this->renderView('emails/reservation_confirmation.html.twig', [
-        //         'user' => $user,
-        //         'reservation' => $reservation,
-        //         'panier' => $panier,
-        //         'panierChambres' => $panierChambres,
-        //         'panierServices' => $panierServices,
-        //         'site_url' => $siteUrl
-        //     ]);
-
-        //     $email = (new Email())
-        //         ->from(new Address('mohamedbenachenhou430@gmail.com', 'Hôtel Roxal'))
-        //         ->to(new Address($user->getEmail(), $user->getPrenom().' '.$user->getNom()))
-        //         ->subject('Confirmation de réservation #'.$reservation->getId())
-        //         ->html($htmlContent);
-    
-        //     $mailer->send($email);
-        //     $this->addFlash('success', 'Votre réservation a été enregistrée et un email de confirmation a été envoyé.');
-    
-        // } catch (\Throwable $e) {
-        //     $logger->error('Erreur envoi email', [
-        //         'error' => $e->getMessage(),
-        //         'trace' => $e->getTraceAsString(),
-        //         'reservation_id' => $reservation->getId()
-        //     ]);
-        //     $this->addFlash('warning', 'Votre réservation a été enregistrée mais l\'email de confirmation n\'a pas pu être envoyé.');
-        // }
-
-        // // Rediriger vers une page de confirmation ou autre
-        // return $this->redirectToRoute('panier');
-
     }
     
     #[Route('/reservation/success/{token}', name: 'reservation_success')]
@@ -487,22 +439,17 @@ final class HotelController extends AbstractController
                 //$this->sendConfirmationEmail($reservation, $em, $mailer, $logger);
 
                 try {
-                    // Créer manuellement le transport SMTP
-                    $dsn = 'smtp://mohamedbenachenhou430@gmail.com:fcunsvkgyjpcsqhz@smtp.gmail.com:587';
-                    $transport = Transport::fromDsn($dsn);
-                    
-                    // Créer manuellement l'objet Mailer
-                    $mailer = new Mailer($transport);
                     $panier = $reservation->getPanier();
                     $user = $reservation->getUser();
                     $panierChambres = $em->getRepository(PanierChambres::class)->findBy(['panier' => $panier]);
-                    
+
                     $panierServices = [];
                     foreach ($panierChambres as $panierChambre) {
                         foreach ($panierChambre->getPanierServices() as $service) {
                             $panierServices[] = $service;
                         }
                     }
+
                     $siteUrl = $this->getParameter('site_url');
                     $htmlContent = $this->renderView('emails/reservation_confirmation.html.twig', [
                         'user' => $user,
@@ -514,14 +461,16 @@ final class HotelController extends AbstractController
                     ]);
 
                     $email = (new Email())
-                        ->from(new Address('mohamedbenachenhou430@gmail.com', 'Hôtel Roxal'))
+                        ->from(new Address('medmohdz181@gmail.com', 'Hôtel Roxal'))
                         ->to(new Address($user->getEmail(), $user->getPrenom().' '.$user->getNom()))
                         ->subject('Confirmation de réservation #'.$reservation->getId())
                         ->html($htmlContent);
-            
+
+                    // ✅ Utilise le Mailer injecté par Symfony (lit MAILER_DSN depuis .env.local)
                     $mailer->send($email);
+
                     $this->addFlash('success', 'Votre réservation a été enregistrée et un email de confirmation a été envoyé.');
-            
+
                 } catch (\Throwable $e) {
                     $logger->error('Erreur envoi email', [
                         'error' => $e->getMessage(),
@@ -632,7 +581,7 @@ final class HotelController extends AbstractController
             ]);
 
             $email = (new Email())
-                ->from(new Address('mohamedbenachenhou430@gmail.com', 'Hôtel Roxal'))
+                ->from(new Address('medmohdz181@gmail.com', 'Hôtel Roxal'))
                 ->to(new Address($user->getEmail(), $user->getPrenom().' '.$user->getNom()))
                 ->subject('Confirmation de réservation #'.$reservation->getId())
                 ->html($htmlContent);
@@ -645,36 +594,6 @@ final class HotelController extends AbstractController
                 'reservation_id' => $reservation->getId()
             ]);
         }
-    }
-
-    #[Route('/test-mail', name: 'test_mail')]
-    public function testMail(MailerInterface $mailer): Response
-    {
-        try {
-            // 1. Créer manuellement le transport SMTP
-            $dsn = 'smtp://mohamedbenachenhou430@gmail.com:fcunsvkgyjpcsqhz@smtp.gmail.com:587';
-
-            $transport = Transport::fromDsn($dsn);
-    
-            // 2. Créer manuellement l'objet Mailer
-            $mailer = new Mailer($transport);
-    
-            // 3. Créer le mail
-            $email = (new Email())
-                ->from('mohamedbenachenhou430@gmail.com')
-                ->to('medmohdz181@gmail.com')
-                ->subject('Test envoi manuel SMTP')
-                ->text('Ceci est un test envoyé sans injection de dépendance.');
-    
-            // 4. Envoyer le mail
-            $mailer->send($email);
-    
-            return new Response('Mail envoyé manuellement avec succès ✅');
-        } catch (\Throwable $th) {
-            return new Response('Erreur : ' . $th->getMessage());
-        }
-
-
     }
 
     #[Route('/annuler/{id}/{token}', name: 'annuler_reservation')]
@@ -729,13 +648,9 @@ final class HotelController extends AbstractController
                 'montantRetenu' => $montantRetenu,
                 'annulationGratuite' => $annulationGratuite,
             ]);
-            $dsn = 'smtp://mohamedbenachenhou430@gmail.com:fcunsvkgyjpcsqhz@smtp.gmail.com:587';
-            $transport = Transport::fromDsn($dsn);
-            
-            // Créer manuellement l'objet Mailer
-            $mailer = new Mailer($transport);
+
             $email = (new Email())
-                ->from(new Address('mohamedbenachenhou430@gmail.com', 'Hôtel Roxal'))
+                ->from(new Address('medmohdz181@gmail.com', 'Hôtel Roxal'))
                 ->to(new Address($reservation->getUser()->getEmail(), $reservation->getUser()->getPrenom().' '.$reservation->getUser()->getNom()))
                 ->subject('Annulation de votre réservation #'.$reservation->getId())
                 ->html($htmlContent);
