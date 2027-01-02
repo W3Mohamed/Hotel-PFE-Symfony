@@ -9,7 +9,7 @@ COLLECTION = os.getenv("COLLECTION_NAME", "hotel_knowledge")
 QDRANT_URL = os.getenv("QDRANT_URL", "http://localhost:6333")
 EMBEDDING_MODEL = "text-embedding-3-small"
 CHAT_MODEL = "gpt-4o-mini"      # rapide et pas cher
-TOP_K = 4                        # nombre de chunks à récupérer
+TOP_K = 8                        # nombre de chunks à récupérer
 
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 qdrant = QdrantClient(url=QDRANT_URL)
@@ -20,8 +20,7 @@ des clients en te basant UNIQUEMENT sur les extraits de documents fournis ci-des
 Règles strictes :
 - Si l'information n'est pas dans les extraits, réponds "Je n'ai pas cette information, \
 veuillez contacter la réception." N'invente JAMAIS.
-- Cite tes sources entre parenthèses à la fin de chaque phrase factuelle, \
-au format (source: nom_du_fichier.md).
+- Ne mentionne pas les sources dans ta réponse. Les sources sont fournies séparément par le système.
 - Réponds en français, de manière concise et professionnelle.
 - Ne mentionne pas les extraits eux-mêmes, donne directement la réponse."""
 
