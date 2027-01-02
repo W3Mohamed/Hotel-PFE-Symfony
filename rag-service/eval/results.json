@@ -1,0 +1,352 @@
+[
+  {
+    "user_input":"À quelle heure puis-je arriver à l'hôtel?",
+    "retrieved_contexts":[
+      "## Conseils pratiques\n\n- En été, emportez de l'eau, une protection solaire et des chaussures confortables.\n- Avant de partir, demandez à la réception les horaires d'ouverture et les informations de transport actualisées.\n- Pour une adresse précise ou un itinéraire vers l'hôtel, utilisez l'adresse fournie lors de la réservation plutôt qu'un point de repère approximatif.",
+      "## Horaires et services\n\nL'arrivée se fait à partir de 15 h et le départ avant 11 h. Le Wi-Fi et le parking sont gratuits ; le petit-déjeuner est inclus. Les animaux de compagnie ne sont pas admis. Le bar ouvre chaque soir à partir de 18 h.",
+      "## Arrivée et départ\n\n- **Arrivée :** à partir de **15 h**.\n- **Départ :** avant **11 h**.",
+      "## Demandes particulières\n\nPour une arrivée tardive, un départ anticipé ou un besoin spécifique, contactez l'hôtel à l'avance afin que l'équipe puisse vous renseigner."
+    ],
+    "response":"Vous pouvez arriver à l'hôtel à partir de 15 h (source: conditions-generales.md).",
+    "reference":"L'arrivée se fait à partir de 15 h.",
+    "faithfulness":0.5,
+    "answer_relevancy":null,
+    "context_recall":1.0
+  },
+  {
+    "user_input":"Avant quelle heure faut-il libérer la chambre le jour du départ?",
+    "retrieved_contexts":[
+      "## Informations pratiques\n\n- Arrivée à partir de **15 h** ; départ avant **11 h**.\n- L'annulation est gratuite jusqu'à trois jours avant l'arrivée. Pour une demande plus tardive, des frais équivalents à une nuitée s'appliquent.\n- Pour les tarifs et les services, consultez [Tarifs du séjour](tarifs-et-paiement.md).",
+      "## Arrivée et départ\n\n- **Arrivée :** à partir de **15 h**.\n- **Départ :** avant **11 h**.",
+      "## Conditions\n\n- L'annulation est gratuite jusqu'à **trois jours avant la date d'arrivée**.\n- Pour une annulation effectuée moins de trois jours avant l'arrivée, des frais équivalents à **une nuitée** sont retenus.\n- Le montant des frais est calculé sur la base du tarif du séjour.",
+      "## Demandes particulières\n\nPour une arrivée tardive, un départ anticipé ou un besoin spécifique, contactez l'hôtel à l'avance afin que l'équipe puisse vous renseigner."
+    ],
+    "response":"Il faut libérer la chambre avant **11 h** le jour du départ (source: processus-reservation.md).",
+    "reference":"Le départ doit avoir lieu avant 11 h.",
+    "faithfulness":0.5,
+    "answer_relevancy":null,
+    "context_recall":1.0
+  },
+  {
+    "user_input":"Quel est le prix d'une chambre Standard pour une nuit?",
+    "retrieved_contexts":[
+      "# Chambre Standard",
+      "## Tarifs des chambres\n\nLes montants sont indiqués en dinars algériens (DZD), par chambre et par nuit.\n\n| Catégorie | Capacité | Tarif par nuit |\n|---|---:|---:|\n| Chambre Standard | 2 personnes | 10 000 DZD |\n| Chambre De luxe | 2 personnes | 15 000 DZD |\n| Suite Présidentielle | 2 personnes | 30 000 DZD |\n| Chambre Familiale | 6 personnes | 18 000 DZD |\n| Chambre Vue Mer | 4 personnes | 22 000 DZD |\n| Chambre Économique | 2 personnes | 8 000 DZD |",
+      "## Tarif\n\n**15 000 DZD par chambre et par nuit.**\n\nLa disponibilité dépend des dates choisies. Consultez le [catalogue des tarifs](..\/reservations\/tarifs-et-paiement.md) pour les autres catégories.",
+      "## Tarif\n\n**10 000 DZD par chambre et par nuit.**\n\nLa disponibilité dépend des dates choisies. Consultez le [catalogue des tarifs](..\/reservations\/tarifs-et-paiement.md) pour les autres catégories."
+    ],
+    "response":"Le prix d'une chambre Standard pour une nuit est de 10 000 DZD (source: tarifs-et-paiement.md).",
+    "reference":"10 000 DZD par chambre et par nuit.",
+    "faithfulness":0.5,
+    "answer_relevancy":null,
+    "context_recall":1.0
+  },
+  {
+    "user_input":"Combien coûte une Chambre De luxe pour une nuit?",
+    "retrieved_contexts":[
+      "# Chambre De luxe",
+      "## Tarifs des chambres\n\nLes montants sont indiqués en dinars algériens (DZD), par chambre et par nuit.\n\n| Catégorie | Capacité | Tarif par nuit |\n|---|---:|---:|\n| Chambre Standard | 2 personnes | 10 000 DZD |\n| Chambre De luxe | 2 personnes | 15 000 DZD |\n| Suite Présidentielle | 2 personnes | 30 000 DZD |\n| Chambre Familiale | 6 personnes | 18 000 DZD |\n| Chambre Vue Mer | 4 personnes | 22 000 DZD |\n| Chambre Économique | 2 personnes | 8 000 DZD |",
+      "## Services tarifés du catalogue\n\n| Service | Prix catalogue |\n|---|---:|\n| Salle de Sport Haut de Gamme | 1 000 DZD |\n| Pension Complète | 1 500 DZD |\n| Spa & Bien-être | 3 500 DZD |\n\nLes services sélectionnés sont facturés par nuit de séjour.",
+      "## Tarif\n\n**15 000 DZD par chambre et par nuit.**\n\nLa disponibilité dépend des dates choisies. Consultez le [catalogue des tarifs](..\/reservations\/tarifs-et-paiement.md) pour les autres catégories."
+    ],
+    "response":"Le tarif d'une Chambre De luxe est de 15 000 DZD par nuit (source: tarifs-et-paiement.md).",
+    "reference":"15 000 DZD par chambre et par nuit.",
+    "faithfulness":1.0,
+    "answer_relevancy":null,
+    "context_recall":1.0
+  },
+  {
+    "user_input":"Quel tarif est indiqué pour la Suite Présidentielle?",
+    "retrieved_contexts":[
+      "# Suite Présidentielle",
+      "## Tarifs des chambres\n\nLes montants sont indiqués en dinars algériens (DZD), par chambre et par nuit.\n\n| Catégorie | Capacité | Tarif par nuit |\n|---|---:|---:|\n| Chambre Standard | 2 personnes | 10 000 DZD |\n| Chambre De luxe | 2 personnes | 15 000 DZD |\n| Suite Présidentielle | 2 personnes | 30 000 DZD |\n| Chambre Familiale | 6 personnes | 18 000 DZD |\n| Chambre Vue Mer | 4 personnes | 22 000 DZD |\n| Chambre Économique | 2 personnes | 8 000 DZD |",
+      "## Tarif\n\n**15 000 DZD par chambre et par nuit.**\n\nLa disponibilité dépend des dates choisies. Consultez le [catalogue des tarifs](..\/reservations\/tarifs-et-paiement.md) pour les autres catégories.",
+      "## Tarif\n\n**30 000 DZD par suite et par nuit.**\n\nLa disponibilité dépend des dates choisies. Consultez le [catalogue des tarifs](..\/reservations\/tarifs-et-paiement.md) pour les autres catégories."
+    ],
+    "response":"Le tarif indiqué pour la Suite Présidentielle est de 30 000 DZD par suite et par nuit (source: tarifs-et-paiement.md).",
+    "reference":"30 000 DZD par suite et par nuit.",
+    "faithfulness":0.6666666667,
+    "answer_relevancy":null,
+    "context_recall":1.0
+  },
+  {
+    "user_input":"Combien de personnes peuvent loger dans la Chambre Familiale?",
+    "retrieved_contexts":[
+      "# Chambre Familiale",
+      "## Présentation\n\nSpacieuse et adaptée aux séjours en famille, cette chambre dispose de couchages supplémentaires pour accueillir petits et grands.",
+      "## Dans les chambres\n\nLes chambres disposent d'un lit double, d'une salle de bain privée, d'une télévision et du Wi-Fi gratuit. La Chambre Familiale est conçue pour accueillir jusqu'à six personnes ; les autres capacités figurent dans les fiches des [chambres](..\/chambres\/chambre-standard.md).",
+      "## Capacité\n\nJusqu'à **4 personnes**."
+    ],
+    "response":"La Chambre Familiale peut accueillir jusqu'à six personnes (source: chambre-familiale.md).",
+    "reference":"Jusqu'à 6 personnes.",
+    "faithfulness":1.0,
+    "answer_relevancy":null,
+    "context_recall":1.0
+  },
+  {
+    "user_input":"Quelle capacité et quel tarif pour la Chambre Vue Mer?",
+    "retrieved_contexts":[
+      "# Chambre Vue Mer",
+      "## Tarifs des chambres\n\nLes montants sont indiqués en dinars algériens (DZD), par chambre et par nuit.\n\n| Catégorie | Capacité | Tarif par nuit |\n|---|---:|---:|\n| Chambre Standard | 2 personnes | 10 000 DZD |\n| Chambre De luxe | 2 personnes | 15 000 DZD |\n| Suite Présidentielle | 2 personnes | 30 000 DZD |\n| Chambre Familiale | 6 personnes | 18 000 DZD |\n| Chambre Vue Mer | 4 personnes | 22 000 DZD |\n| Chambre Économique | 2 personnes | 8 000 DZD |",
+      "## Chambres et services\n\nLe catalogue présente des chambres Standard, De luxe, Économique, Familiale, Vue Mer et une Suite Présidentielle. Les visiteurs peuvent choisir des services comme la salle de sport, le spa ou la pension complète.\n\nL'hôtel annonce également le Wi-Fi gratuit, le parking privé gratuit et le petit-déjeuner inclus. Les détails sont disponibles dans les rubriques [chambres](..\/chambres\/chambre-standard.md) et [services](..\/services.md).",
+      "## Services tarifés du catalogue\n\n| Service | Prix catalogue |\n|---|---:|\n| Salle de Sport Haut de Gamme | 1 000 DZD |\n| Pension Complète | 1 500 DZD |\n| Spa & Bien-être | 3 500 DZD |\n\nLes services sélectionnés sont facturés par nuit de séjour."
+    ],
+    "response":"La Chambre Vue Mer a une capacité de 4 personnes et un tarif de 22 000 DZD par nuit (source: tarifs-et-paiement.md).",
+    "reference":"Jusqu'à 4 personnes, à 22 000 DZD par chambre et par nuit.",
+    "faithfulness":1.0,
+    "answer_relevancy":null,
+    "context_recall":1.0
+  },
+  {
+    "user_input":"Vous avez une option économique pour deux personnes, combien coûte-t-elle?",
+    "retrieved_contexts":[
+      "## Capacité\n\nJusqu'à **2 personnes**.",
+      "## Capacité\n\nJusqu'à **2 personnes**.",
+      "## Capacité\n\nJusqu'à **2 personnes**.",
+      "## Capacité\n\nJusqu'à **2 personnes**."
+    ],
+    "response":"Je n'ai pas cette information, veuillez contacter la réception.",
+    "reference":"La Chambre Économique accueille jusqu'à 2 personnes et coûte 8 000 DZD par chambre et par nuit.",
+    "faithfulness":0.0,
+    "answer_relevancy":null,
+    "context_recall":0.0
+  },
+  {
+    "user_input":"Je souhaite réserver sans créer de compte: est-ce possible?",
+    "retrieved_contexts":[
+      "## Réserver une chambre\n\n### Comment réserver une chambre ?\n\nChoisissez vos dates d'arrivée et de départ, indiquez le nombre de voyageurs, puis sélectionnez une chambre disponible. Ajoutez-la au panier et renseignez les informations demandées pour confirmer votre séjour.\n\nLa réservation peut se faire sans créer de compte.\n\n### Peut-on réserver plusieurs chambres ?\n\nVous pouvez sélectionner plusieurs catégories de chambres. Pour réserver plusieurs chambres identiques, contactez l'hôtel afin que l'équipe vous accompagne.\n\n### Comment vérifier la disponibilité ?\n\nSaisissez les dates de votre séjour : les chambres disponibles pour cette période sont présentées dans le catalogue. La disponibilité peut évoluer jusqu'à la confirmation de la réservation.\n\n### Puis-je modifier les dates de mon séjour ?\n\nVous pouvez modifier les dates avant de confirmer la réservation. Si vous avez déjà confirmé, contactez l'hôtel afin de demander une modification.",
+      "## Réservation\n\n- Le visiteur choisit des dates, un nombre d'adultes et d'enfants, puis ajoute des chambres et, le cas échéant, des services au panier.\n- Plusieurs catégories de chambres peuvent être sélectionnées. Pour réserver plusieurs chambres identiques, contactez l'hôtel.\n- Aucune création de compte client n'est nécessaire. Le formulaire de confirmation recueille les coordonnées du client.\n- La réservation est confirmée après validation du séjour et du règlement.\n- Un lien d'annulation personnel est généré à partir d'un jeton associé à la réservation.",
+      "# Comment réserver",
+      "## Annulation\n\n### Comment annuler une réservation ?\n\nUtilisez le lien d'annulation figurant dans l'e-mail de confirmation, puis confirmez l'annulation sur la page qui s'ouvre.\n\n### Quand l'annulation est-elle gratuite ?\n\nL'annulation est gratuite jusqu'à **trois jours avant l'arrivée**. Pour une annulation plus tardive, des frais équivalents à une nuitée s'appliquent. Consultez la [politique d'annulation](politique-annulation.md) pour les détails."
+    ],
+    "response":"Oui, il est possible de réserver une chambre sans créer de compte. (source: faq.md)",
+    "reference":"Oui. La réservation peut se faire sans créer de compte.",
+    "faithfulness":1.0,
+    "answer_relevancy":null,
+    "context_recall":0.5
+  },
+  {
+    "user_input":"Quand une annulation ne coûte-t-elle rien?",
+    "retrieved_contexts":[
+      "## Annulation\n\nL'annulation est gratuite jusqu'à trois jours avant la date d'arrivée. Pour une annulation plus tardive, des frais équivalents à une nuitée sont retenus. Consultez la [politique d'annulation](politique-annulation.md).",
+      "## Annulation\n\n### Comment annuler une réservation ?\n\nUtilisez le lien d'annulation figurant dans l'e-mail de confirmation, puis confirmez l'annulation sur la page qui s'ouvre.\n\n### Quand l'annulation est-elle gratuite ?\n\nL'annulation est gratuite jusqu'à **trois jours avant l'arrivée**. Pour une annulation plus tardive, des frais équivalents à une nuitée s'appliquent. Consultez la [politique d'annulation](politique-annulation.md) pour les détails.",
+      "# Politique d'annulation",
+      "## Conditions\n\n- L'annulation est gratuite jusqu'à **trois jours avant la date d'arrivée**.\n- Pour une annulation effectuée moins de trois jours avant l'arrivée, des frais équivalents à **une nuitée** sont retenus.\n- Le montant des frais est calculé sur la base du tarif du séjour."
+    ],
+    "response":"L'annulation est gratuite jusqu'à trois jours avant la date d'arrivée. Pour une annulation effectuée moins de trois jours avant l'arrivée, des frais équivalents à une nuitée sont retenus (source: conditions-generales.md, source: faq.md, source: politique-annulation.md).",
+    "reference":"L'annulation est gratuite jusqu'à trois jours avant la date d'arrivée.",
+    "faithfulness":1.0,
+    "answer_relevancy":null,
+    "context_recall":1.0
+  },
+  {
+    "user_input":"Que dois-je faire pour annuler un séjour déjà confirmé?",
+    "retrieved_contexts":[
+      "## Comment le client déclenche l'annulation\n\n1. Ouvrez le lien d'annulation inclus dans votre e-mail de confirmation.\n2. Vérifiez les informations du séjour.\n3. Confirmez l'annulation sur la page.\n\nUne confirmation de l'annulation est envoyée par e-mail. Si vous avez besoin d'aide, contactez directement l'hôtel.",
+      "## Annulation\n\n### Comment annuler une réservation ?\n\nUtilisez le lien d'annulation figurant dans l'e-mail de confirmation, puis confirmez l'annulation sur la page qui s'ouvre.\n\n### Quand l'annulation est-elle gratuite ?\n\nL'annulation est gratuite jusqu'à **trois jours avant l'arrivée**. Pour une annulation plus tardive, des frais équivalents à une nuitée s'appliquent. Consultez la [politique d'annulation](politique-annulation.md) pour les détails.",
+      "## 5. Après la réservation\n\nConservez l'e-mail de confirmation : il contient les informations utiles sur votre séjour ainsi qu'un lien pour demander une annulation. Pour modifier une réservation déjà confirmée, contactez l'hôtel.",
+      "## Conditions\n\n- L'annulation est gratuite jusqu'à **trois jours avant la date d'arrivée**.\n- Pour une annulation effectuée moins de trois jours avant l'arrivée, des frais équivalents à **une nuitée** sont retenus.\n- Le montant des frais est calculé sur la base du tarif du séjour."
+    ],
+    "response":"Pour annuler un séjour déjà confirmé, ouvrez le lien d'annulation inclus dans votre e-mail de confirmation, vérifiez les informations du séjour, puis confirmez l'annulation sur la page qui s'ouvre. Une confirmation de l'annulation vous sera envoyée par e-mail (source: politique-annulation.md, source: faq.md). Si vous avez besoin d'aide, n'hésitez pas à contacter directement l'hôtel (source: politique-annulation.md).",
+    "reference":"Ouvrez le lien d'annulation inclus dans l'e-mail de confirmation, vérifiez les informations du séjour et confirmez l'annulation sur la page.",
+    "faithfulness":1.0,
+    "answer_relevancy":null,
+    "context_recall":1.0
+  },
+  {
+    "user_input":"Y a-t-il une connexion Wi-Fi gratuite?",
+    "retrieved_contexts":[
+      "## Accès Wi-Fi\n\nLe Wi-Fi gratuit est disponible dans l'hôtel et dans les chambres.\n\n**Le Wi-Fi est-il payant ?** Non, il est annoncé comme gratuit.\n\nPour obtenir les informations de connexion ou signaler un problème, adressez-vous à la réception.",
+      "## Services inclus\n\nL'hôtel met à disposition le Wi-Fi gratuit et un parking privé gratuit. Le petit-déjeuner est inclus.\n\n- [Wi-Fi](services\/wifi.md)\n- [Parking](services\/parking.md)\n- [Petit-déjeuner](services\/petit-dejeuner.md)",
+      "## Dans l'hôtel\n\n- Wi-Fi gratuit.\n- Parking privé gratuit.\n- Petit-déjeuner inclus.\n- Restaurant proposant des plats locaux et internationaux.\n- Bar ouvert chaque soir à partir de 18 h.\n- Salle de sport et espace spa proposés en services supplémentaires.\n\nPour toute question sur un équipement particulier ou un besoin d'accessibilité, contactez l'hôtel avant votre arrivée.",
+      "# Wi-Fi"
+    ],
+    "response":"Oui, il y a une connexion Wi-Fi gratuite disponible dans l'hôtel et dans les chambres (source: wifi.md).",
+    "reference":"Oui. Le Wi-Fi gratuit est disponible dans l'hôtel et dans les chambres.",
+    "faithfulness":0.6666666667,
+    "answer_relevancy":null,
+    "context_recall":1.0
+  },
+  {
+    "user_input":"Est-ce que je peux garer ma voiture sur place gratuitement?",
+    "retrieved_contexts":[
+      "## Parking de l'hôtel\n\nUn parking privé et gratuit est à la disposition des clients.\n\nSi vous avez besoin d'une place ou voyagez avec un véhicule encombrant, signalez-le à l'hôtel avant votre arrivée.",
+      "# Parking",
+      "## Annulation\n\nL'annulation est gratuite jusqu'à trois jours avant la date d'arrivée. Pour une annulation plus tardive, des frais équivalents à une nuitée sont retenus. Consultez la [politique d'annulation](politique-annulation.md).",
+      "## Conditions\n\n- L'annulation est gratuite jusqu'à **trois jours avant la date d'arrivée**.\n- Pour une annulation effectuée moins de trois jours avant l'arrivée, des frais équivalents à **une nuitée** sont retenus.\n- Le montant des frais est calculé sur la base du tarif du séjour."
+    ],
+    "response":"Oui, vous pouvez garer votre voiture sur place gratuitement, car un parking privé est à la disposition des clients (source: parking.md).",
+    "reference":"Oui. Un parking privé et gratuit est à la disposition des clients.",
+    "faithfulness":1.0,
+    "answer_relevancy":null,
+    "context_recall":1.0
+  },
+  {
+    "user_input":"Le petit-déjeuner est-il compris dans le séjour?",
+    "retrieved_contexts":[
+      "## Petit-déjeuner inclus\n\nLe petit-déjeuner est inclus dans le séjour.\n\nPour connaître les horaires, le lieu de service ou signaler une préférence alimentaire, renseignez-vous auprès de la réception.\n\nLa formule [pension complète](autres-services.md) est également proposée en option.",
+      "# Petit-déjeuner",
+      "## Pension Complète\n\nLa formule comprend le petit-déjeuner, le déjeuner et le dîner. Tarif catalogue : **1 500 DZD par nuit**. Les menus et horaires sont à demander à la réception.",
+      "## Règlement du séjour\n\nLe montant total du séjour est présenté dans le récapitulatif avant la confirmation. Le règlement du montant indiqué est nécessaire pour confirmer la réservation.\n\nLes prix présentés dans ce document sont ceux du catalogue. Le montant définitif est celui affiché dans le récapitulatif de votre séjour."
+    ],
+    "response":"Oui, le petit-déjeuner est inclus dans le séjour (source: petit-dejeuner.md).",
+    "reference":"Oui, le petit-déjeuner est inclus.",
+    "faithfulness":0.5,
+    "answer_relevancy":null,
+    "context_recall":1.0
+  },
+  {
+    "user_input":"Il y a un bar et un restaurant à l'hôtel?",
+    "retrieved_contexts":[
+      "# Restaurant et bar",
+      "## Restaurant\n\nLe restaurant propose des plats locaux et internationaux. Pour connaître le menu du jour, les horaires de service ou demander une option alimentaire particulière, contactez la réception.",
+      "## Réception, bar et événements\n\nLe bar ouvre chaque soir à partir de **18 h**. La réception peut vous aider à organiser un taxi et à obtenir des informations pendant votre séjour.\n\nLes événements et activités peuvent varier selon la période. Renseignez-vous auprès de la réception pour connaître le programme en cours.",
+      "## Restauration et réception\n\nLe restaurant propose des plats locaux et internationaux. Le bar ouvre chaque soir à partir de 18 h. La réception peut vous aider à organiser vos déplacements.\n\n- [Restauration](services\/restauration.md)\n- [Réception et taxi](services\/reception.md)"
+    ],
+    "response":"Oui, l'hôtel dispose d'un bar qui ouvre chaque soir à partir de 18 h et d'un restaurant proposant des plats locaux et internationaux (source: restauration.md).",
+    "reference":"Oui. Le restaurant propose des plats locaux et internationaux et le bar ouvre chaque soir à partir de 18 h.",
+    "faithfulness":1.0,
+    "answer_relevancy":null,
+    "context_recall":0.6666666667
+  },
+  {
+    "user_input":"Quels services supplémentaires puis-je ajouter à ma chambre?",
+    "retrieved_contexts":[
+      "## Services à la carte\n\nVous pouvez compléter votre séjour avec les services suivants :\n\n- Salle de sport — **1 000 DZD par nuit**.\n- Pension complète — **1 500 DZD par nuit**.\n- Spa et bien-être — **3 500 DZD par nuit**.\n\nLes services choisis sont ajoutés au récapitulatif de votre séjour. Pour connaître les horaires, les modalités d'accès ou les disponibilités, renseignez-vous auprès de la réception.\n\nVoir [autres services](services\/autres-services.md).",
+      "## Ajout au panier\n\nVous pouvez sélectionner ces services lors de la préparation de votre réservation. Leur disponibilité peut varier selon les dates ; contactez l'hôtel pour toute demande particulière.",
+      "## Présentation\n\nUne option pratique pour profiter d'un séjour confortable à un tarif accessible. La chambre dispose des équipements essentiels annoncés par l'hôtel.",
+      "## 2. Choisir une chambre\n\nConsultez les chambres proposées pour vos dates, comparez leurs capacités et leurs tarifs, puis choisissez celle qui correspond à votre séjour. Vous pouvez également ajouter les services proposés par l'hôtel."
+    ],
+    "response":"Vous pouvez ajouter les services suivants à votre chambre :\n\n- Salle de sport — **1 000 DZD par nuit**.\n- Pension complète — **1 500 DZD par nuit**.\n- Spa et bien-être — **3 500 DZD par nuit**.\n\nCes services seront ajoutés au récapitulatif de votre séjour. Pour plus d'informations sur les horaires et les modalités d'accès, veuillez contacter la réception (source: services.md).",
+    "reference":"Vous pouvez ajouter la salle de sport à 1 000 DZD par nuit, la pension complète à 1 500 DZD par nuit ou le spa et le bien-être à 3 500 DZD par nuit.",
+    "faithfulness":1.0,
+    "answer_relevancy":null,
+    "context_recall":1.0
+  },
+  {
+    "user_input":"Que comprend exactement la pension complète?",
+    "retrieved_contexts":[
+      "## Pension Complète\n\nLa formule comprend le petit-déjeuner, le déjeuner et le dîner. Tarif catalogue : **1 500 DZD par nuit**. Les menus et horaires sont à demander à la réception.",
+      "## Petit-déjeuner inclus\n\nLe petit-déjeuner est inclus dans le séjour.\n\nPour connaître les horaires, le lieu de service ou signaler une préférence alimentaire, renseignez-vous auprès de la réception.\n\nLa formule [pension complète](autres-services.md) est également proposée en option.",
+      "## Services à la carte\n\nVous pouvez compléter votre séjour avec les services suivants :\n\n- Salle de sport — **1 000 DZD par nuit**.\n- Pension complète — **1 500 DZD par nuit**.\n- Spa et bien-être — **3 500 DZD par nuit**.\n\nLes services choisis sont ajoutés au récapitulatif de votre séjour. Pour connaître les horaires, les modalités d'accès ou les disponibilités, renseignez-vous auprès de la réception.\n\nVoir [autres services](services\/autres-services.md).",
+      "## Services tarifés du catalogue\n\n| Service | Prix catalogue |\n|---|---:|\n| Salle de Sport Haut de Gamme | 1 000 DZD |\n| Pension Complète | 1 500 DZD |\n| Spa & Bien-être | 3 500 DZD |\n\nLes services sélectionnés sont facturés par nuit de séjour."
+    ],
+    "response":"La pension complète comprend le petit-déjeuner, le déjeuner et le dîner. Son tarif est de 1 500 DZD par nuit (source: autres-services.md). Pour les menus et les horaires, il est conseillé de se renseigner auprès de la réception (source: autres-services.md).",
+    "reference":"La formule comprend le petit-déjeuner, le déjeuner et le dîner.",
+    "faithfulness":1.0,
+    "answer_relevancy":null,
+    "context_recall":1.0
+  },
+  {
+    "user_input":"Dans quelle ville se situe l'Hôtel Roxal?",
+    "retrieved_contexts":[
+      "# Hôtel Roxal",
+      "# Services de l'Hôtel Roxal",
+      "## Présentation\n\nL'Hôtel Roxal vous accueille à Mostaganem pour des séjours de détente, des vacances en famille ou des déplacements professionnels. L'établissement propose plus de 36 chambres réparties en plusieurs catégories, ainsi que des services de bien-être et de restauration.\n\nFondé en 1995, l'hôtel met en avant le confort, l'accueil et une expérience adaptée aux voyageurs seuls, aux couples et aux familles.",
+      "# Événements et activités\n\nL'Hôtel Roxal peut proposer des animations et des moments de convivialité au fil de l'année. Selon la période, le programme peut mettre à l'honneur la musique, la cuisine méditerranéenne, le bien-être ou les talents locaux.\n\nLe programme, les horaires et les modalités de participation varient. Contactez la réception pour connaître les activités prévues pendant votre séjour et savoir si une réservation est nécessaire."
+    ],
+    "response":"L'Hôtel Roxal est situé à Mostaganem (source: presentation.md).",
+    "reference":"L'Hôtel Roxal se trouve à Mostaganem, dans un quartier calme proche du centre-ville.",
+    "faithfulness":1.0,
+    "answer_relevancy":null,
+    "context_recall":1.0
+  },
+  {
+    "user_input":"Comment se déplacer jusqu'au front de mer depuis l'hôtel?",
+    "retrieved_contexts":[
+      "## Conseils de déplacement\n\n- Pour les courtes distances dans les zones centrales, la marche peut être pratique.\n- Pour rejoindre le front de mer, une plage ou un lieu plus éloigné, le taxi est une option simple.\n- Demandez à la réception de vous aider à organiser un taxi et confirmez le prix avec le chauffeur avant le trajet.\n- Les transports locaux peuvent être économiques ; vérifiez l'itinéraire et les horaires le jour même.\n- Pour une excursion hors de la ville, prévoyez le transport à l'avance et convenez de l'heure de retour.",
+      "## Conseils pratiques\n\n- En été, emportez de l'eau, une protection solaire et des chaussures confortables.\n- Avant de partir, demandez à la réception les horaires d'ouverture et les informations de transport actualisées.\n- Pour une adresse précise ou un itinéraire vers l'hôtel, utilisez l'adresse fournie lors de la réservation plutôt qu'un point de repère approximatif.",
+      "## Hôtel et services\n\n### Où se trouve l'hôtel ?\n\nL'Hôtel Roxal se trouve à **Mostaganem**, dans un quartier calme proche du centre-ville. Consultez le [guide local](guide-local.md) pour des idées de visites et de déplacements.\n\n### Les animaux de compagnie sont-ils acceptés ?\n\nNon, les animaux de compagnie ne sont pas admis dans l'établissement.\n\n### Y a-t-il un restaurant et un bar ?\n\nOui. Le restaurant propose des plats locaux et internationaux. Le bar accueille les clients chaque soir à partir de **18 h**.\n\n### Comment se déplacer depuis l'hôtel ?\n\nPour les trajets en ville, vous pouvez demander un taxi à la réception ou vous déplacer à pied dans les secteurs proches. Pour les plages et les sites plus éloignés, prévoyez un taxi ou un véhicule et confirmez le trajet et le tarif avant le départ.\n\n### Quelles chambres sont proposées ?\n\nL'hôtel propose des chambres Standard, De luxe, Économique, Familiale, Vue Mer et une Suite Présidentielle. Les capacités et tarifs sont détaillés dans les fiches de la rubrique [chambres](chambres\/).\n\n### Que visiter à Mostaganem ?\n\nVous pouvez découvrir le front de mer de Salamandre, la plage des Sablettes et le centre historique de Mostaganem. Retrouvez d'autres conseils dans le [guide local](guide-local.md). Les horaires et conditions d'accès sont à vérifier avant la visite.\n\n### Comment contacter l'hôtel ?\n\nUtilisez le formulaire de contact du site ou adressez-vous à la réception pendant votre séjour.",
+      "## Parking de l'hôtel\n\nUn parking privé et gratuit est à la disposition des clients.\n\nSi vous avez besoin d'une place ou voyagez avec un véhicule encombrant, signalez-le à l'hôtel avant votre arrivée."
+    ],
+    "response":"Pour vous déplacer jusqu'au front de mer depuis l'hôtel, vous pouvez demander un taxi à la réception, qui est une option simple pour rejoindre des lieux plus éloignés. Il est conseillé de confirmer le prix avec le chauffeur avant le trajet (source: guide-local.md). Vous pouvez également vous déplacer à pied si vous êtes dans les secteurs proches (source: faq.md).",
+    "reference":"Pour rejoindre le front de mer ou un lieu éloigné, le taxi est une option simple; demandez conseil à la réception et confirmez le prix avec le chauffeur avant le trajet.",
+    "faithfulness":1.0,
+    "answer_relevancy":null,
+    "context_recall":1.0
+  },
+  {
+    "user_input":"Quelle aide pour l'accessibilité puis-je obtenir avant mon arrivée?",
+    "retrieved_contexts":[
+      "## Préparer un séjour adapté\n\nPour organiser au mieux votre séjour, contactez l'hôtel avant de réserver et décrivez les aménagements dont vous avez besoin. L'équipe pourra vous renseigner sur l'accès aux espaces, les équipements disponibles et les possibilités d'assistance.\n\nPour une demande spécifique, attendez la confirmation de l'hôtel avant de finaliser votre réservation.",
+      "# Accessibilité",
+      "## Dans l'hôtel\n\n- Wi-Fi gratuit.\n- Parking privé gratuit.\n- Petit-déjeuner inclus.\n- Restaurant proposant des plats locaux et internationaux.\n- Bar ouvert chaque soir à partir de 18 h.\n- Salle de sport et espace spa proposés en services supplémentaires.\n\nPour toute question sur un équipement particulier ou un besoin d'accessibilité, contactez l'hôtel avant votre arrivée.",
+      "## Conseils pratiques\n\n- En été, emportez de l'eau, une protection solaire et des chaussures confortables.\n- Avant de partir, demandez à la réception les horaires d'ouverture et les informations de transport actualisées.\n- Pour une adresse précise ou un itinéraire vers l'hôtel, utilisez l'adresse fournie lors de la réservation plutôt qu'un point de repère approximatif."
+    ],
+    "response":"Pour obtenir de l'aide concernant l'accessibilité avant votre arrivée, il est recommandé de contacter l'hôtel et de décrire les aménagements dont vous avez besoin. L'équipe pourra vous informer sur l'accès aux espaces, les équipements disponibles et les possibilités d'assistance. Assurez-vous d'attendre la confirmation de l'hôtel avant de finaliser votre réservation (source: accessibilite.md).",
+    "reference":"Contactez l'hôtel avant de réserver et décrivez les aménagements dont vous avez besoin; l'équipe pourra renseigner sur l'accès aux espaces, les équipements disponibles et les possibilités d'assistance.",
+    "faithfulness":1.0,
+    "answer_relevancy":null,
+    "context_recall":1.0
+  },
+  {
+    "user_input":"Quels lieux locaux pouvez-vous me conseiller pour une promenade?",
+    "retrieved_contexts":[
+      "## Idées de visite\n\n- **Salamandre** : promenez-vous sur le front de mer et profitez de l'ambiance du port et des cafés.\n- **Plage des Sablettes** : une idée de sortie en bord de mer, particulièrement agréable par beau temps.\n- **Centre historique de Mostaganem** : découvrez les rues anciennes, les places et l'architecture de la ville.\n- **Marchés et commerces du centre** : une occasion de découvrir les produits et spécialités de la région.\n\nCes suggestions sont des idées générales de visite ; les conditions d'accès, horaires et éventuelles fermetures peuvent varier selon la saison.",
+      "## Conseils de déplacement\n\n- Pour les courtes distances dans les zones centrales, la marche peut être pratique.\n- Pour rejoindre le front de mer, une plage ou un lieu plus éloigné, le taxi est une option simple.\n- Demandez à la réception de vous aider à organiser un taxi et confirmez le prix avec le chauffeur avant le trajet.\n- Les transports locaux peuvent être économiques ; vérifiez l'itinéraire et les horaires le jour même.\n- Pour une excursion hors de la ville, prévoyez le transport à l'avance et convenez de l'heure de retour.",
+      "## Se déplacer\n\nPour les trajets en ville, demandez conseil à la réception. Avant de monter dans un taxi, convenez du trajet et du tarif avec le chauffeur. Pour les déplacements en transport local, vérifiez les itinéraires et horaires le jour même.\n\nPour découvrir des idées de sorties, consultez le [guide local](..\/guide-local.md).",
+      "## Conseils pratiques\n\n- En été, emportez de l'eau, une protection solaire et des chaussures confortables.\n- Avant de partir, demandez à la réception les horaires d'ouverture et les informations de transport actualisées.\n- Pour une adresse précise ou un itinéraire vers l'hôtel, utilisez l'adresse fournie lors de la réservation plutôt qu'un point de repère approximatif."
+    ],
+    "response":"Pour une promenade, je vous conseille les lieux suivants :\n\n- **Salamandre** : profitez du front de mer et de l'ambiance du port et des cafés.\n- **Plage des Sablettes** : idéale pour une sortie en bord de mer, surtout par beau temps.\n- **Centre historique de Mostaganem** : explorez les rues anciennes, les places et l'architecture de la ville.\n- **Marchés et commerces du centre** : découvrez les produits et spécialités locales (source: guide-local.md).",
+    "reference":"Vous pouvez découvrir Salamandre, la plage des Sablettes, le centre historique de Mostaganem et les marchés et commerces du centre.",
+    "faithfulness":1.0,
+    "answer_relevancy":null,
+    "context_recall":1.0
+  },
+  {
+    "user_input":"Est-ce que des animations sont prévues pendant mon séjour?",
+    "retrieved_contexts":[
+      "# Événements et activités\n\nL'Hôtel Roxal peut proposer des animations et des moments de convivialité au fil de l'année. Selon la période, le programme peut mettre à l'honneur la musique, la cuisine méditerranéenne, le bien-être ou les talents locaux.\n\nLe programme, les horaires et les modalités de participation varient. Contactez la réception pour connaître les activités prévues pendant votre séjour et savoir si une réservation est nécessaire.",
+      "## Réception, bar et événements\n\nLe bar ouvre chaque soir à partir de **18 h**. La réception peut vous aider à organiser un taxi et à obtenir des informations pendant votre séjour.\n\nLes événements et activités peuvent varier selon la période. Renseignez-vous auprès de la réception pour connaître le programme en cours.",
+      "## Préparer un séjour adapté\n\nPour organiser au mieux votre séjour, contactez l'hôtel avant de réserver et décrivez les aménagements dont vous avez besoin. L'équipe pourra vous renseigner sur l'accès aux espaces, les équipements disponibles et les possibilités d'assistance.\n\nPour une demande spécifique, attendez la confirmation de l'hôtel avant de finaliser votre réservation.",
+      "## Dans l'hôtel\n\n- Wi-Fi gratuit.\n- Parking privé gratuit.\n- Petit-déjeuner inclus.\n- Restaurant proposant des plats locaux et internationaux.\n- Bar ouvert chaque soir à partir de 18 h.\n- Salle de sport et espace spa proposés en services supplémentaires.\n\nPour toute question sur un équipement particulier ou un besoin d'accessibilité, contactez l'hôtel avant votre arrivée."
+    ],
+    "response":"Des animations peuvent être proposées pendant votre séjour, mais le programme, les horaires et les modalités de participation varient. Je vous recommande de contacter la réception pour connaître les activités spécifiques prévues pendant votre séjour et savoir si une réservation est nécessaire (source: evenements.md).",
+    "reference":"Le programme varie selon la période. Contactez la réception pour connaître les activités prévues pendant votre séjour et savoir si une réservation est nécessaire.",
+    "faithfulness":1.0,
+    "answer_relevancy":null,
+    "context_recall":1.0
+  },
+  {
+    "user_input":"Avez-vous une piscine chauffée à l'hôtel?",
+    "retrieved_contexts":[
+      "## Dans l'hôtel\n\n- Wi-Fi gratuit.\n- Parking privé gratuit.\n- Petit-déjeuner inclus.\n- Restaurant proposant des plats locaux et internationaux.\n- Bar ouvert chaque soir à partir de 18 h.\n- Salle de sport et espace spa proposés en services supplémentaires.\n\nPour toute question sur un équipement particulier ou un besoin d'accessibilité, contactez l'hôtel avant votre arrivée.",
+      "## Spa & Bien-être\n\nAccordez-vous un moment de détente avec les prestations de spa et de bien-être. Tarif catalogue : **3 500 DZD par nuit**. Les soins, créneaux et conditions d'accès sont à confirmer auprès de l'hôtel.",
+      "## Accès Wi-Fi\n\nLe Wi-Fi gratuit est disponible dans l'hôtel et dans les chambres.\n\n**Le Wi-Fi est-il payant ?** Non, il est annoncé comme gratuit.\n\nPour obtenir les informations de connexion ou signaler un problème, adressez-vous à la réception.",
+      "## Conseils pratiques\n\n- En été, emportez de l'eau, une protection solaire et des chaussures confortables.\n- Avant de partir, demandez à la réception les horaires d'ouverture et les informations de transport actualisées.\n- Pour une adresse précise ou un itinéraire vers l'hôtel, utilisez l'adresse fournie lors de la réservation plutôt qu'un point de repère approximatif."
+    ],
+    "response":"Je n'ai pas cette information, veuillez contacter la réception.",
+    "reference":"Je n'ai pas cette information, veuillez contacter la réception.",
+    "faithfulness":0.5,
+    "answer_relevancy":null,
+    "context_recall":0.0
+  },
+  {
+    "user_input":"Quelle est l'adresse complète exacte de l'hôtel?",
+    "retrieved_contexts":[
+      "## Coordonnées et contact\n\nLes coordonnées demandées lors de la réservation permettent de confirmer le séjour et de vous contacter au sujet de votre demande. Pour toute question, contactez l'hôtel avant de confirmer la réservation.",
+      "## Conseils pratiques\n\n- En été, emportez de l'eau, une protection solaire et des chaussures confortables.\n- Avant de partir, demandez à la réception les horaires d'ouverture et les informations de transport actualisées.\n- Pour une adresse précise ou un itinéraire vers l'hôtel, utilisez l'adresse fournie lors de la réservation plutôt qu'un point de repère approximatif.",
+      "## Dans l'hôtel\n\n- Wi-Fi gratuit.\n- Parking privé gratuit.\n- Petit-déjeuner inclus.\n- Restaurant proposant des plats locaux et internationaux.\n- Bar ouvert chaque soir à partir de 18 h.\n- Salle de sport et espace spa proposés en services supplémentaires.\n\nPour toute question sur un équipement particulier ou un besoin d'accessibilité, contactez l'hôtel avant votre arrivée.",
+      "## Hôtel et services\n\n### Où se trouve l'hôtel ?\n\nL'Hôtel Roxal se trouve à **Mostaganem**, dans un quartier calme proche du centre-ville. Consultez le [guide local](guide-local.md) pour des idées de visites et de déplacements.\n\n### Les animaux de compagnie sont-ils acceptés ?\n\nNon, les animaux de compagnie ne sont pas admis dans l'établissement.\n\n### Y a-t-il un restaurant et un bar ?\n\nOui. Le restaurant propose des plats locaux et internationaux. Le bar accueille les clients chaque soir à partir de **18 h**.\n\n### Comment se déplacer depuis l'hôtel ?\n\nPour les trajets en ville, vous pouvez demander un taxi à la réception ou vous déplacer à pied dans les secteurs proches. Pour les plages et les sites plus éloignés, prévoyez un taxi ou un véhicule et confirmez le trajet et le tarif avant le départ.\n\n### Quelles chambres sont proposées ?\n\nL'hôtel propose des chambres Standard, De luxe, Économique, Familiale, Vue Mer et une Suite Présidentielle. Les capacités et tarifs sont détaillés dans les fiches de la rubrique [chambres](chambres\/).\n\n### Que visiter à Mostaganem ?\n\nVous pouvez découvrir le front de mer de Salamandre, la plage des Sablettes et le centre historique de Mostaganem. Retrouvez d'autres conseils dans le [guide local](guide-local.md). Les horaires et conditions d'accès sont à vérifier avant la visite.\n\n### Comment contacter l'hôtel ?\n\nUtilisez le formulaire de contact du site ou adressez-vous à la réception pendant votre séjour."
+    ],
+    "response":"Je n'ai pas cette information, veuillez contacter la réception.",
+    "reference":"Je n'ai pas cette information, veuillez contacter la réception.",
+    "faithfulness":0.5,
+    "answer_relevancy":null,
+    "context_recall":0.0
+  },
+  {
+    "user_input":"Proposez-vous une navette depuis l'aéroport?",
+    "retrieved_contexts":[
+      "## Conseils de déplacement\n\n- Pour les courtes distances dans les zones centrales, la marche peut être pratique.\n- Pour rejoindre le front de mer, une plage ou un lieu plus éloigné, le taxi est une option simple.\n- Demandez à la réception de vous aider à organiser un taxi et confirmez le prix avec le chauffeur avant le trajet.\n- Les transports locaux peuvent être économiques ; vérifiez l'itinéraire et les horaires le jour même.\n- Pour une excursion hors de la ville, prévoyez le transport à l'avance et convenez de l'heure de retour.",
+      "## Arrivée et départ\n\n- **Arrivée :** à partir de **15 h**.\n- **Départ :** avant **11 h**.",
+      "## Demandes particulières\n\nPour une arrivée tardive, un départ anticipé ou un besoin spécifique, contactez l'hôtel à l'avance afin que l'équipe puisse vous renseigner.",
+      "## 1. Choisir les dates et les voyageurs\n\nIndiquez votre date d'arrivée, votre date de départ et le nombre de voyageurs. Le départ doit avoir lieu après l'arrivée."
+    ],
+    "response":"Je n'ai pas cette information, veuillez contacter la réception.",
+    "reference":"Je n'ai pas cette information, veuillez contacter la réception.",
+    "faithfulness":0.5,
+    "answer_relevancy":null,
+    "context_recall":1.0
+  }
+]

@@ -1,0 +1,99 @@
+- question: "À quelle heure puis-je arriver à l'hôtel?"
+  expected_answer: "L'arrivée se fait à partir de 15 h."
+  expected_sources: ["hotel/horaires.md", "conditions-generales.md", "faq.md", "reservations/processus-reservation.md"]
+
+- question: "Avant quelle heure faut-il libérer la chambre le jour du départ?"
+  expected_answer: "Le départ doit avoir lieu avant 11 h."
+  expected_sources: ["hotel/horaires.md", "conditions-generales.md", "faq.md", "reservations/processus-reservation.md"]
+
+- question: "Quel est le prix d'une chambre Standard pour une nuit?"
+  expected_answer: "10 000 DZD par chambre et par nuit."
+  expected_sources: ["chambres/chambre-standard.md", "reservations/tarifs-et-paiement.md"]
+
+- question: "Combien coûte une Chambre De luxe pour une nuit?"
+  expected_answer: "15 000 DZD par chambre et par nuit."
+  expected_sources: ["chambres/chambre-de-luxe.md", "reservations/tarifs-et-paiement.md"]
+
+- question: "Quel tarif est indiqué pour la Suite Présidentielle?"
+  expected_answer: "30 000 DZD par suite et par nuit."
+  expected_sources: ["chambres/suite-presidentielle.md", "reservations/tarifs-et-paiement.md"]
+
+- question: "Combien de personnes peuvent loger dans la Chambre Familiale?"
+  expected_answer: "Jusqu'à 6 personnes."
+  expected_sources: ["chambres/chambre-familiale.md", "reservations/tarifs-et-paiement.md"]
+
+- question: "Quelle capacité et quel tarif pour la Chambre Vue Mer?"
+  expected_answer: "Jusqu'à 4 personnes, à 22 000 DZD par chambre et par nuit."
+  expected_sources: ["chambres/chambre-vue-mer.md", "reservations/tarifs-et-paiement.md"]
+
+- question: "Vous avez une option économique pour deux personnes, combien coûte-t-elle?"
+  expected_answer: "La Chambre Économique accueille jusqu'à 2 personnes et coûte 8 000 DZD par chambre et par nuit."
+  expected_sources: ["chambres/chambre-economique.md", "reservations/tarifs-et-paiement.md"]
+
+- question: "Je souhaite réserver sans créer de compte: est-ce possible?"
+  expected_answer: "Oui. La réservation peut se faire sans créer de compte."
+  expected_sources: ["faq.md", "conditions-generales.md"]
+
+- question: "Quand une annulation ne coûte-t-elle rien?"
+  expected_answer: "L'annulation est gratuite jusqu'à trois jours avant la date d'arrivée."
+  expected_sources: ["politique-annulation.md", "faq.md", "reservations/processus-reservation.md"]
+
+- question: "Que dois-je faire pour annuler un séjour déjà confirmé?"
+  expected_answer: "Ouvrez le lien d'annulation inclus dans l'e-mail de confirmation, vérifiez les informations du séjour et confirmez l'annulation sur la page."
+  expected_sources: ["politique-annulation.md", "faq.md"]
+
+- question: "Y a-t-il une connexion Wi-Fi gratuite?"
+  expected_answer: "Oui. Le Wi-Fi gratuit est disponible dans l'hôtel et dans les chambres."
+  expected_sources: ["services/wifi.md", "faq.md", "hotel/equipements.md"]
+
+- question: "Est-ce que je peux garer ma voiture sur place gratuitement?"
+  expected_answer: "Oui. Un parking privé et gratuit est à la disposition des clients."
+  expected_sources: ["services/parking.md", "faq.md", "hotel/equipements.md"]
+
+- question: "Le petit-déjeuner est-il compris dans le séjour?"
+  expected_answer: "Oui, le petit-déjeuner est inclus."
+  expected_sources: ["services/petit-dejeuner.md", "faq.md", "conditions-generales.md"]
+
+- question: "Il y a un bar et un restaurant à l'hôtel?"
+  expected_answer: "Oui. Le restaurant propose des plats locaux et internationaux et le bar ouvre chaque soir à partir de 18 h."
+  expected_sources: ["services/restauration.md", "faq.md", "hotel/equipements.md"]
+
+- question: "Quels services supplémentaires puis-je ajouter à ma chambre?"
+  expected_answer: "Vous pouvez ajouter la salle de sport à 1 000 DZD par nuit, la pension complète à 1 500 DZD par nuit ou le spa et le bien-être à 3 500 DZD par nuit."
+  expected_sources: ["services.md", "services/autres-services.md", "reservations/tarifs-et-paiement.md"]
+
+- question: "Que comprend exactement la pension complète?"
+  expected_answer: "La formule comprend le petit-déjeuner, le déjeuner et le dîner."
+  expected_sources: ["services/autres-services.md"]
+
+- question: "Dans quelle ville se situe l'Hôtel Roxal?"
+  expected_answer: "L'Hôtel Roxal se trouve à Mostaganem, dans un quartier calme proche du centre-ville."
+  expected_sources: ["hotel/presentation.md", "guide-local.md", "faq.md"]
+
+- question: "Comment se déplacer jusqu'au front de mer depuis l'hôtel?"
+  expected_answer: "Pour rejoindre le front de mer ou un lieu éloigné, le taxi est une option simple; demandez conseil à la réception et confirmez le prix avec le chauffeur avant le trajet."
+  expected_sources: ["guide-local.md", "services/reception.md", "faq.md"]
+
+- question: "Quelle aide pour l'accessibilité puis-je obtenir avant mon arrivée?"
+  expected_answer: "Contactez l'hôtel avant de réserver et décrivez les aménagements dont vous avez besoin; l'équipe pourra renseigner sur l'accès aux espaces, les équipements disponibles et les possibilités d'assistance."
+  expected_sources: ["accessibilite.md"]
+
+- question: "Quels lieux locaux pouvez-vous me conseiller pour une promenade?"
+  expected_answer: "Vous pouvez découvrir Salamandre, la plage des Sablettes, le centre historique de Mostaganem et les marchés et commerces du centre."
+  expected_sources: ["guide-local.md", "faq.md"]
+
+- question: "Est-ce que des animations sont prévues pendant mon séjour?"
+  expected_answer: "Le programme varie selon la période. Contactez la réception pour connaître les activités prévues pendant votre séjour et savoir si une réservation est nécessaire."
+  expected_sources: ["hotel/evenements.md"]
+
+- question: "Avez-vous une piscine chauffée à l'hôtel?"
+  expected_answer: "Je n'ai pas cette information, veuillez contacter la réception."
+  expected_sources: []
+
+- question: "Quelle est l'adresse complète exacte de l'hôtel?"
+  expected_answer: "Je n'ai pas cette information, veuillez contacter la réception."
+  expected_sources: []
+
+- question: "Proposez-vous une navette depuis l'aéroport?"
+  expected_answer: "Je n'ai pas cette information, veuillez contacter la réception."
+  expected_sources: []
