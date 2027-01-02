@@ -14,7 +14,7 @@
     "response":"Vous pouvez arriver à l'hôtel à partir de 15 h.",
     "reference":"L'arrivée se fait à partir de 15 h.",
     "faithfulness":1.0,
-    "answer_relevancy":null,
+    "answer_relevancy":0.9492346935,
     "context_recall":1.0
   },
   {
@@ -32,7 +32,7 @@
     "response":"Il faut libérer la chambre avant 11 h le jour du départ.",
     "reference":"Le départ doit avoir lieu avant 11 h.",
     "faithfulness":1.0,
-    "answer_relevancy":null,
+    "answer_relevancy":0.987612558,
     "context_recall":1.0
   },
   {
@@ -50,7 +50,7 @@
     "response":"Le prix d'une chambre Standard pour une nuit est de 10 000 DZD.",
     "reference":"10 000 DZD par chambre et par nuit.",
     "faithfulness":1.0,
-    "answer_relevancy":null,
+    "answer_relevancy":1.0,
     "context_recall":1.0
   },
   {
@@ -68,7 +68,7 @@
     "response":"Le tarif d'une Chambre De luxe est de 15 000 DZD par nuit.",
     "reference":"15 000 DZD par chambre et par nuit.",
     "faithfulness":1.0,
-    "answer_relevancy":null,
+    "answer_relevancy":0.8990932266,
     "context_recall":1.0
   },
   {
@@ -86,7 +86,7 @@
     "response":"Le tarif de la Suite Présidentielle est de 30 000 DZD par suite et par nuit.",
     "reference":"30 000 DZD par suite et par nuit.",
     "faithfulness":1.0,
-    "answer_relevancy":null,
+    "answer_relevancy":0.8878507042,
     "context_recall":1.0
   },
   {
@@ -104,7 +104,7 @@
     "response":"La Chambre Familiale peut accueillir jusqu'à six personnes.",
     "reference":"Jusqu'à 6 personnes.",
     "faithfulness":1.0,
-    "answer_relevancy":null,
+    "answer_relevancy":0.9129967292,
     "context_recall":1.0
   },
   {
@@ -122,7 +122,7 @@
     "response":"La Chambre Vue Mer a une capacité de 4 personnes et un tarif de 22 000 DZD par nuit.",
     "reference":"Jusqu'à 4 personnes, à 22 000 DZD par chambre et par nuit.",
     "faithfulness":1.0,
-    "answer_relevancy":null,
+    "answer_relevancy":0.9571731734,
     "context_recall":1.0
   },
   {
@@ -140,7 +140,7 @@
     "response":"L'option économique pour deux personnes coûte 8 000 DZD par nuit.",
     "reference":"La Chambre Économique accueille jusqu'à 2 personnes et coûte 8 000 DZD par chambre et par nuit.",
     "faithfulness":1.0,
-    "answer_relevancy":null,
+    "answer_relevancy":0.8470555671,
     "context_recall":1.0
   },
   {
@@ -158,8 +158,8 @@
     "response":"Oui, il est possible de réserver une chambre sans créer de compte.",
     "reference":"Oui. La réservation peut se faire sans créer de compte.",
     "faithfulness":1.0,
-    "answer_relevancy":null,
-    "context_recall":0.5
+    "answer_relevancy":0.8682659074,
+    "context_recall":1.0
   },
   {
     "user_input":"Quand une annulation ne coûte-t-elle rien?",
@@ -176,7 +176,7 @@
     "response":"L'annulation est gratuite jusqu'à trois jours avant la date d'arrivée.",
     "reference":"L'annulation est gratuite jusqu'à trois jours avant la date d'arrivée.",
     "faithfulness":1.0,
-    "answer_relevancy":null,
+    "answer_relevancy":0.5968833872,
     "context_recall":1.0
   },
   {
@@ -191,10 +191,10 @@
       "# Politique d'annulation",
       "## Réserver une chambre\n\n### Comment réserver une chambre ?\n\nChoisissez vos dates d'arrivée et de départ, indiquez le nombre de voyageurs, puis sélectionnez une chambre disponible. Ajoutez-la au panier et renseignez les informations demandées pour confirmer votre séjour.\n\nLa réservation peut se faire sans créer de compte.\n\n### Peut-on réserver plusieurs chambres ?\n\nVous pouvez sélectionner plusieurs catégories de chambres. Pour réserver plusieurs chambres identiques, contactez l'hôtel afin que l'équipe vous accompagne.\n\n### Comment vérifier la disponibilité ?\n\nSaisissez les dates de votre séjour : les chambres disponibles pour cette période sont présentées dans le catalogue. La disponibilité peut évoluer jusqu'à la confirmation de la réservation.\n\n### Puis-je modifier les dates de mon séjour ?\n\nVous pouvez modifier les dates avant de confirmer la réservation. Si vous avez déjà confirmé, contactez l'hôtel afin de demander une modification."
     ],
-    "response":"Pour annuler un séjour déjà confirmé, ouvrez le lien d'annulation inclus dans votre e-mail de confirmation, vérifiez les informations du séjour, puis confirmez l'annulation sur la page. Une confirmation de l'annulation vous sera envoyée par e-mail. Si vous avez besoin d'aide, contactez directement l'hôtel.",
+    "response":"Pour annuler un séjour déjà confirmé, ouvrez le lien d'annulation dans votre e-mail de confirmation, vérifiez les informations du séjour, puis confirmez l'annulation sur la page. Une confirmation de l'annulation vous sera envoyée par e-mail. Si vous avez besoin d'aide, contactez directement l'hôtel.",
     "reference":"Ouvrez le lien d'annulation inclus dans l'e-mail de confirmation, vérifiez les informations du séjour et confirmez l'annulation sur la page.",
     "faithfulness":1.0,
-    "answer_relevancy":null,
+    "answer_relevancy":0.9411511006,
     "context_recall":1.0
   },
   {
@@ -211,9 +211,9 @@
     ],
     "response":"Oui, il y a une connexion Wi-Fi gratuite disponible dans l'hôtel et dans les chambres.",
     "reference":"Oui. Le Wi-Fi gratuit est disponible dans l'hôtel et dans les chambres.",
-    "faithfulness":1.0,
-    "answer_relevancy":null,
-    "context_recall":0.5
+    "faithfulness":null,
+    "answer_relevancy":0.6260721136,
+    "context_recall":1.0
   },
   {
     "user_input":"Est-ce que je peux garer ma voiture sur place gratuitement?",
@@ -230,7 +230,7 @@
     "response":"Oui, vous pouvez garer votre voiture sur place gratuitement.",
     "reference":"Oui. Un parking privé et gratuit est à la disposition des clients.",
     "faithfulness":1.0,
-    "answer_relevancy":null,
+    "answer_relevancy":0.7733697138,
     "context_recall":1.0
   },
   {
@@ -248,7 +248,7 @@
     "response":"Oui, le petit-déjeuner est inclus dans le séjour.",
     "reference":"Oui, le petit-déjeuner est inclus.",
     "faithfulness":1.0,
-    "answer_relevancy":null,
+    "answer_relevancy":0.8043711697,
     "context_recall":1.0
   },
   {
@@ -266,7 +266,7 @@
     "response":"Oui, l'hôtel dispose d'un restaurant proposant des plats locaux et internationaux, ainsi que d'un bar qui ouvre chaque soir à partir de 18 h.",
     "reference":"Oui. Le restaurant propose des plats locaux et internationaux et le bar ouvre chaque soir à partir de 18 h.",
     "faithfulness":1.0,
-    "answer_relevancy":null,
+    "answer_relevancy":0.9005189135,
     "context_recall":1.0
   },
   {
@@ -281,10 +281,10 @@
       "## Présentation\n\nSpacieuse et adaptée aux séjours en famille, cette chambre dispose de couchages supplémentaires pour accueillir petits et grands.",
       "## Préparer un séjour adapté\n\nPour organiser au mieux votre séjour, contactez l'hôtel avant de réserver et décrivez les aménagements dont vous avez besoin. L'équipe pourra vous renseigner sur l'accès aux espaces, les équipements disponibles et les possibilités d'assistance.\n\nPour une demande spécifique, attendez la confirmation de l'hôtel avant de finaliser votre réservation."
     ],
-    "response":"Vous pouvez ajouter les services suivants à votre chambre :\n\n- Salle de sport — 1 000 DZD par nuit.\n- Pension complète — 1 500 DZD par nuit.\n- Spa et bien-être — 3 500 DZD par nuit.\n\nPour plus de détails sur les horaires et les modalités d'accès, veuillez contacter la réception.",
+    "response":"Vous pouvez ajouter les services suivants à votre chambre :\n\n- Salle de sport — 1 000 DZD par nuit.\n- Pension complète — 1 500 DZD par nuit.\n- Spa et bien-être — 3 500 DZD par nuit.\n\nPour plus de détails sur les horaires et les modalités, veuillez contacter la réception.",
     "reference":"Vous pouvez ajouter la salle de sport à 1 000 DZD par nuit, la pension complète à 1 500 DZD par nuit ou le spa et le bien-être à 3 500 DZD par nuit.",
     "faithfulness":1.0,
-    "answer_relevancy":null,
+    "answer_relevancy":0.8451713923,
     "context_recall":1.0
   },
   {
@@ -302,7 +302,7 @@
     "response":"La pension complète comprend le petit-déjeuner, le déjeuner et le dîner.",
     "reference":"La formule comprend le petit-déjeuner, le déjeuner et le dîner.",
     "faithfulness":1.0,
-    "answer_relevancy":null,
+    "answer_relevancy":0.9593544148,
     "context_recall":1.0
   },
   {
@@ -320,7 +320,7 @@
     "response":"L'Hôtel Roxal se situe à Mostaganem.",
     "reference":"L'Hôtel Roxal se trouve à Mostaganem, dans un quartier calme proche du centre-ville.",
     "faithfulness":1.0,
-    "answer_relevancy":null,
+    "answer_relevancy":0.9059381177,
     "context_recall":1.0
   },
   {
@@ -335,10 +335,10 @@
       "## Préparer un séjour adapté\n\nPour organiser au mieux votre séjour, contactez l'hôtel avant de réserver et décrivez les aménagements dont vous avez besoin. L'équipe pourra vous renseigner sur l'accès aux espaces, les équipements disponibles et les possibilités d'assistance.\n\nPour une demande spécifique, attendez la confirmation de l'hôtel avant de finaliser votre réservation.",
       "## Restaurant\n\nLe restaurant propose des plats locaux et internationaux. Pour connaître le menu du jour, les horaires de service ou demander une option alimentaire particulière, contactez la réception."
     ],
-    "response":"Pour vous déplacer jusqu'au front de mer depuis l'hôtel, vous pouvez demander un taxi à la réception. Il est conseillé de confirmer le prix avec le chauffeur avant le départ. Pour des trajets plus courts, la marche peut également être une option pratique.",
+    "response":"Pour vous déplacer jusqu'au front de mer depuis l'hôtel, vous pouvez demander un taxi à la réception ou vous déplacer à pied si c'est proche. Pour un trajet en taxi, il est conseillé de confirmer le prix avec le chauffeur avant le départ.",
     "reference":"Pour rejoindre le front de mer ou un lieu éloigné, le taxi est une option simple; demandez conseil à la réception et confirmez le prix avec le chauffeur avant le trajet.",
     "faithfulness":1.0,
-    "answer_relevancy":null,
+    "answer_relevancy":0.9349353832,
     "context_recall":1.0
   },
   {
@@ -356,7 +356,7 @@
     "response":"Pour obtenir de l'aide concernant l'accessibilité avant votre arrivée, il est recommandé de contacter l'hôtel et de décrire les aménagements dont vous avez besoin. L'équipe pourra vous fournir des informations sur l'accès aux espaces, les équipements disponibles et les possibilités d'assistance. Assurez-vous d'attendre la confirmation de l'hôtel avant de finaliser votre réservation.",
     "reference":"Contactez l'hôtel avant de réserver et décrivez les aménagements dont vous avez besoin; l'équipe pourra renseigner sur l'accès aux espaces, les équipements disponibles et les possibilités d'assistance.",
     "faithfulness":1.0,
-    "answer_relevancy":null,
+    "answer_relevancy":0.8496479991,
     "context_recall":1.0
   },
   {
@@ -371,10 +371,10 @@
       "## Restauration et réception\n\nLe restaurant propose des plats locaux et internationaux. Le bar ouvre chaque soir à partir de 18 h. La réception peut vous aider à organiser vos déplacements.\n\n- [Restauration](services\/restauration.md)\n- [Réception et taxi](services\/reception.md)",
       "## Préparer un séjour adapté\n\nPour organiser au mieux votre séjour, contactez l'hôtel avant de réserver et décrivez les aménagements dont vous avez besoin. L'équipe pourra vous renseigner sur l'accès aux espaces, les équipements disponibles et les possibilités d'assistance.\n\nPour une demande spécifique, attendez la confirmation de l'hôtel avant de finaliser votre réservation."
     ],
-    "response":"Je vous recommande de vous promener à la Salamandre pour profiter du front de mer et de l'ambiance du port, ainsi qu'à la Plage des Sablettes, particulièrement agréable par beau temps. Le centre historique de Mostaganem est également un excellent choix pour découvrir les rues anciennes et l'architecture de la ville. Enfin, explorer les marchés et commerces du centre vous permettra de découvrir les spécialités locales.",
+    "response":"Je vous recommande de vous promener à la Salamandre pour profiter du front de mer et de l'ambiance du port, ou de visiter la Plage des Sablettes, particulièrement agréable par beau temps. Le centre historique de Mostaganem est également une excellente option pour découvrir l'architecture et les rues anciennes de la ville. Enfin, explorer les marchés et commerces du centre vous permettra de découvrir les spécialités locales.",
     "reference":"Vous pouvez découvrir Salamandre, la plage des Sablettes, le centre historique de Mostaganem et les marchés et commerces du centre.",
     "faithfulness":1.0,
-    "answer_relevancy":null,
+    "answer_relevancy":0.4364958917,
     "context_recall":1.0
   },
   {
@@ -389,10 +389,10 @@
       "## Demandes particulières\n\nPour une arrivée tardive, un départ anticipé ou un besoin spécifique, contactez l'hôtel à l'avance afin que l'équipe puisse vous renseigner.",
       "## Annulation\n\nL'annulation est gratuite jusqu'à trois jours avant la date d'arrivée. Pour une annulation plus tardive, des frais équivalents à une nuitée sont retenus. Consultez la [politique d'annulation](politique-annulation.md)."
     ],
-    "response":"Des animations peuvent être proposées pendant votre séjour, mais le programme varie selon la période. Je vous recommande de contacter la réception pour connaître les activités spécifiques prévues et savoir si une réservation est nécessaire.",
+    "response":"Des animations peuvent être prévues pendant votre séjour, mais le programme varie selon la période. Je vous recommande de contacter la réception pour connaître les activités spécifiques et savoir si une réservation est nécessaire.",
     "reference":"Le programme varie selon la période. Contactez la réception pour connaître les activités prévues pendant votre séjour et savoir si une réservation est nécessaire.",
     "faithfulness":1.0,
-    "answer_relevancy":null,
+    "answer_relevancy":0.0,
     "context_recall":1.0
   },
   {
@@ -410,7 +410,7 @@
     "response":"Je n'ai pas cette information, veuillez contacter la réception.",
     "reference":"Je n'ai pas cette information, veuillez contacter la réception.",
     "faithfulness":0.5,
-    "answer_relevancy":null,
+    "answer_relevancy":0.0,
     "context_recall":0.0
   },
   {
@@ -428,7 +428,7 @@
     "response":"Je n'ai pas cette information, veuillez contacter la réception.",
     "reference":"Je n'ai pas cette information, veuillez contacter la réception.",
     "faithfulness":0.5,
-    "answer_relevancy":null,
+    "answer_relevancy":0.0,
     "context_recall":1.0
   },
   {
@@ -446,7 +446,7 @@
     "response":"Je n'ai pas cette information, veuillez contacter la réception.",
     "reference":"Je n'ai pas cette information, veuillez contacter la réception.",
     "faithfulness":0.5,
-    "answer_relevancy":null,
+    "answer_relevancy":0.0,
     "context_recall":1.0
   }
 ]
